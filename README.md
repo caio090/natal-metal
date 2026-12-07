@@ -17,9 +17,16 @@ Abra `http://localhost:4173`.
 ## Vídeo de fundo
 
 Adicione um MP4 próprio ou licenciado em `assets/natal-metal-bg.mp4`. O site
-usa esse arquivo no hero, sem áudio e em loop. Até o arquivo ser adicionado,
-uma ilustração original serve como fallback. Não reutilize o vídeo do site de
-referência Korn.
+usa esse arquivo no hero, sem áudio e em loop. Até o arquivo ser adicionado, a
+marca do evento permanece visível e um aviso indica que o vídeo está pendente.
+Não reutilize o vídeo do site de referência Korn.
+
+## Identidade visual
+
+A identidade segue a arte fornecida para a edição 2026: vermelho `#e41000`,
+contraste preto e branco, logotipo gótico com gorro natalino e referência à cena
+underground de Floriano. O recorte do logotipo está em
+`assets/natal-metal-logo-2026.png`.
 
 ## Formulário e dados
 
