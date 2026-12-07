@@ -1,0 +1,46 @@
+# Natal Metal
+
+Frontend original para um evento de rock com tema natalino e atmosfera sombria.
+O layout usa navegação por capítulos, hero audiovisual, programação, formulário
+de solicitação e mensagem pós-envio demonstrativa.
+
+## Rodar localmente
+
+Na pasta do projeto, execute:
+
+```sh
+python3 -m http.server 4173
+```
+
+Abra `http://localhost:4173`.
+
+## Vídeo de fundo
+
+Adicione um MP4 próprio ou licenciado em `assets/natal-metal-bg.mp4`. O site
+usa esse arquivo no hero, sem áudio e em loop. Até o arquivo ser adicionado,
+uma ilustração original serve como fallback. Não reutilize o vídeo do site de
+referência Korn.
+
+## Formulário e dados
+
+O formulário coleta nome, e-mail, quantidade e WhatsApp opcional somente para
+a demonstração no navegador. Nenhum dado é enviado ou salvo; não há gateway de
+pagamento. A mensagem pós-envio deixa explícito que o pedido não foi registrado,
+nenhum dado foi enviado e nenhuma cobrança aconteceu. A confirmação real depende
+da integração futura com n8n e planilha, com endpoint e consentimento definidos.
+
+Preços, data, local, horários e atrações estão marcados como pendentes para não
+apresentar informações de evento ainda não fornecidas.
+
+## Estrutura e referências
+
+O ZIP fornecido não contém o HTML original da página: a entrada
+`daddyyankee.com/index.html` é apenas a mensagem `No Content`. Os recursos
+incluem pistas de navegação em tela cheia por capítulos, seções, sliders e
+rodapé. Este projeto adapta esses padrões de estrutura sem reutilizar textos,
+código visual, imagens ou identidade do site do ZIP.
+
+Como referência de comportamento visual, foi inspecionado o [site oficial do
+Korn](https://kornofficial.com/): navegação compacta, hero com vídeo em destaque
+e conteúdo de turnê organizado em linhas. O site de referência foi usado apenas
+como orientação; seus textos, marca e vídeo não fazem parte deste projeto.
