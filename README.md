@@ -47,7 +47,12 @@ incluem pistas de navegação em tela cheia por capítulos, seções, sliders e
 rodapé. Este projeto adapta esses padrões de estrutura sem reutilizar textos,
 código visual, imagens ou identidade do site do ZIP.
 
-Como referência de comportamento visual, foi inspecionado o [site oficial do
-Korn](https://kornofficial.com/): navegação compacta, hero com vídeo em destaque
-e conteúdo de turnê organizado em linhas. O site de referência foi usado apenas
-como orientação; seus textos, marca e vídeo não fazem parte deste projeto.
+Como referências visuais, foram inspecionados os sites oficiais do
+[Korn](https://kornofficial.com/) (hero audiovisual e eventos em linhas),
+[Ghost](https://ghost-official.com/) (imagem teatral e contraste gótico) e
+[Wacken Open Air](https://www.wacken.com/en/) (hierarquia de festival e
+informações de evento). A busca no Pinterest por `natal metal social media`
+foi bloqueada por solicitação de login; os sites oficiais serviram como
+alternativa. Foram aproveitados apenas princípios gerais, sem copiar textos,
+layouts ou ativos. A tipografia existente do projeto permanece: Oswald para
+títulos, DM Sans para leitura e DM Mono para metadados.
