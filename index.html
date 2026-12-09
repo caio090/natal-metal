@@ -10,7 +10,6 @@
     <meta property="og:description" content="Alambic HCN, Bloodfire, Decepador e Especial “O Breca”. A noite mais sombria do seu Natal, com a cena de rua de Floriano.">
     <meta property="og:image" content="assets/natal-metal-bg-poster.jpg">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preload" as="image" href="assets/preloader-sinos.webp">
     <link rel="preload" as="image" href="assets/natal-metal-logo-recorte.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,21 +19,20 @@
       /* Preloader no <head> para aparecer antes de qualquer outra coisa */
       .preloader { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #8c0103; color: #f4e8e5; }
       .preloader::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, rgba(20, 0, 0, .55) 100%); }
-      .pre-sinos { position: absolute; top: 0; left: 50%; height: min(78vh, 118vw); aspect-ratio: 640 / 680; margin-left: calc(min(78vh, 118vw) * -.53); transform-origin: 30% 0; }
-      .pre-sinos img { display: block; width: 100%; height: 100%; }
-      .pre-sinos { animation: balanco 4.6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+      .pre-cruz { position: absolute; top: 50%; left: 50%; width: min(42vw, 220px, 32vh); transform: translate(-50%, -50%); pointer-events: none; }
+      .pre-cruz svg { display: block; width: 100%; height: auto; fill: #0b0101; opacity: calc(1 - var(--p, 0));
+        -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--p, 0) * 120% - 20%), #000 calc(var(--p, 0) * 120% - 7%));
+        mask-image: linear-gradient(to bottom, transparent calc(var(--p, 0) * 120% - 20%), #000 calc(var(--p, 0) * 120% - 7%)); }
       .pre-grao { position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grao .5s steps(4) infinite; }
       .pre-conta { position: absolute; left: clamp(20px, 5vw, 72px); bottom: clamp(18px, 4vh, 44px); margin: 0; font: 600 clamp(56px, 11vw, 150px)/.8 "Chakra Petch", sans-serif; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
       .pre-barra { position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: #0b0101; }
-      @keyframes balanco { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
       @keyframes grao { 0% { background-position: 0 0; } 25% { background-position: -40px 30px; } 50% { background-position: 30px -50px; } 75% { background-position: -20px -10px; } }
       .preloading { overflow: hidden; }
-      /* Celular em pé: sinos no meio da tela; a corrente surge do alto em degradê */
-      @media (max-aspect-ratio: 4/5) {
-        .pre-sinos { --h: min(126vw, 70vh); height: var(--h); margin-left: calc(var(--h) * -.52); top: calc(50% - var(--h) * .5); -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+      @media (prefers-reduced-motion: reduce) {
+        .pre-grao { animation: none; }
+        .pre-cruz svg { -webkit-mask-image: none; mask-image: none; }
       }
-      @media (prefers-reduced-motion: reduce) { .pre-sinos, .pre-grao { animation: none; } }
       /* Destaque da chamada para o cartaz e contraste da seção de patrocínio */
       .patrocinio { background: #8c0103; border-top-color: #a61919; }
       .patrocinio .patro-sub, .patrocinio .patro-side .lead, .patrocinio .patro-lista span { color: var(--bone); }
@@ -73,7 +71,7 @@
   </head>
   <body class="preloading">
     <div class="preloader" data-preloader role="progressbar" aria-label="Carregando o Natal Metal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="pre-sinos" aria-hidden="true" data-sinos><img src="assets/preloader-sinos.webp" alt="" fetchpriority="high"></div>
+      <div class="pre-cruz" aria-hidden="true" data-sinos><svg viewBox="0 0 180 280" focusable="false"><path d="M75 0H105V176H180V206H105V280H75V206H0V176H75Z"/></svg></div>
       <div class="pre-grao" aria-hidden="true"></div>
       <p class="pre-conta" aria-hidden="true" data-count>0</p>
       <span class="pre-barra" aria-hidden="true"></span>
