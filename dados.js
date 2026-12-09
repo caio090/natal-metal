@@ -1,0 +1,62 @@
+// Fonte única dos dados do evento. A página lê tudo daqui.
+// Campo vazio aparece como "a anunciar"; lista vazia mostra o estado de "em breve".
+window.NATAL_METAL = {
+  data: "",            // ex.: "Sábado, 19 de dezembro"
+  abertura: "",        // ex.: "19h"
+  local: "",           // ex.: "Nome do espaço"
+  cidade: "Floriano, PI",
+  instagram: "natal.metal_2026",
+
+  // status: "disponivel" | "esgotado" | "em-breve". Sem preco, o lote mostra "Em breve".
+  lotes: [
+    { nome: "1º lote", preco: 15, status: "disponivel", detalhe: "Entrada geral" },
+    { nome: "2º lote", status: "em-breve", detalhe: "Abre quando o 1º lote acabar" },
+  ],
+
+  // Ordem do cartaz. Tudo além do nome é opcional e aparece no painel da banda quando preenchido:
+  // estilo, origem, sobre (2 a 4 frases), instagram (usuário sem @), youtube e spotify (links) e horario.
+  // spotify aceita o perfil (open.spotify.com) ou um link de lançamento com todas as plataformas.
+  // Textos montados a partir das descrições dos vídeos oficiais e de shows no YouTube (dez/2026).
+  atracoes: [
+    {
+      nome: "Alambic HCN",
+      estilo: "Hardcore Nordeste",
+      origem: "Floriano, PI",
+      sobre: "O hardcore de Floriano: HCN é de Hardcore Nordeste. A banda já fazia barulho na cidade no Natal de 2013, num show na Oficina do Rock. Em 2023 lançou o primeiro single, “Lavagem Cerebral”, que mistura ritmos e mira pesado no sistema.",
+      instagram: "alambic.hcn",
+      youtube: "https://www.youtube.com/watch?v=tgoGfQb-s2g",
+      spotify: "https://onerpm.link/369111620331",
+    },
+    {
+      nome: "Bloodfire",
+      estilo: "Heavy / thrash metal",
+      origem: "Floriano, PI",
+      sobre: "Heavy metal de Floriano com o pé no thrash. Gravou o EP “Dangerous Game”, de onde saiu “Save The World From War”, e rodou a região em noites como o Rock in Rua, em Barão de Grajaú, e o aniversário da Taverna dos Piratas.",
+      instagram: "bloodfireband",
+      youtube: "https://www.youtube.com/watch?v=XrWhQp7FlQk",
+      spotify: "https://open.spotify.com/artist/0WamL6HLoLHi4uQFvklpYO",
+    },
+    {
+      nome: "Decepador",
+      estilo: "Death / thrash metal",
+      origem: "Floriano, PI",
+      sobre: "Death/thrash feito em Floriano, na ativa desde pelo menos 2011, quando “Terroristas Cristãos” já circulava. Levou o peso da cidade para o palco do South Dragon Festival em 2015.",
+      instagram: "decepadorband",
+      youtube: "https://www.youtube.com/watch?v=Hv1NO7FVTBc",
+      spotify: "",
+    },
+    {
+      nome: "Especial “O Breca”",
+      estilo: "Rock",
+      origem: "Floriano, PI",
+      sobre: "O Breca é Wanderley Sousa na voz, Elmar Vidigal e Junior Vidigal nas guitarras e Jonatha Carvalho no baixo. Em 2019 a banda lançou o primeiro EP, “Simples”, com faixas como “Coisas Simples”, “Amor Fati” e “Dias Ruins”.",
+      instagram: "bandaobreca",
+      youtube: "https://www.youtube.com/watch?v=7Z1AGI0E6Ww",
+      spotify: "https://open.spotify.com/artist/6HsG66YWiDKXwlYjbaR5uU",
+    },
+  ],
+
+  // URL do webhook (n8n → planilha) que recebe os pedidos.
+  // Vazio: no localhost o formulário funciona em modo de teste; publicado, a venda fica fechada.
+  envioPedidos: "",
+};
