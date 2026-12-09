@@ -49,7 +49,7 @@ window.NATAL_METAL = {
       nome: "apenas1teste",
       estilo: "Rock",
       origem: "Floriano, PI",
-      sobre: "No Natal Metal, o apenas1teste sobe ao palco com um especial tocando O Breca e Resíduos orgânicos.",
+      sobre: "O Breca é Wanderley Sousa na voz, Junior Vidigal na guitarra e Jonatha Carvalho no baixo. Em 2019 a banda lançou o primeiro EP, “Simples”, com faixas como “Coisas Simples”, “Amor Fati” e “Dias Ruins”. No Natal Metal, o apenas1teste sobe ao palco com um especial tocando O Breca e Resíduos orgânicos.",
       instagram: "bandaobreca",
       youtube: "https://www.youtube.com/watch?v=7Z1AGI0E6Ww",
       spotify: "https://open.spotify.com/artist/6HsG66YWiDKXwlYjbaR5uU",
