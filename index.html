@@ -19,19 +19,29 @@
       /* Preloader no <head> para aparecer antes de qualquer outra coisa */
       .preloader { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #8c0103; color: #f4e8e5; }
       .preloader::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, rgba(20, 0, 0, .55) 100%); }
-      .pre-cruz { position: absolute; top: 50%; left: 50%; width: min(42vw, 220px, 32vh); transform: translate(-50%, -50%); pointer-events: none; }
-      .pre-cruz svg { display: block; width: 100%; height: auto; fill: #0b0101; opacity: calc(1 - var(--p, 0));
-        -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--p, 0) * 120% - 20%), #000 calc(var(--p, 0) * 120% - 7%));
-        mask-image: linear-gradient(to bottom, transparent calc(var(--p, 0) * 120% - 20%), #000 calc(var(--p, 0) * 120% - 7%)); }
+      .pre-ritual { position: absolute; top: 43%; left: 50%; width: min(68vw, 300px, 43vh); aspect-ratio: 300 / 380; transform: translate(-50%, -50%); pointer-events: none; }
+      .pre-cruz { position: absolute; inset: 0; width: 100%; height: 100%; fill: #0b0101; clip-path: inset(calc(14% + var(--p, 0) * 76%) 0 0 0); }
+      .pre-caveira { position: absolute; left: 50%; top: calc(-12% + var(--p, 0) * 75%); width: 52%; transform: translateX(-50%); filter: drop-shadow(0 5px 6px #260101); }
+      .pre-caveira svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .pre-mandibula { transform-box: fill-box; transform-origin: center top; animation: pre-morder .48s ease-in-out infinite; }
+      @keyframes pre-morder { 0%, 100% { transform: translateY(0); } 48% { transform: translateY(12px); } }
+      .pre-data { position: absolute; left: 12px; right: 12px; bottom: clamp(34px, 8vh, 90px); display: grid; gap: 8px; text-align: center; color: #fff; }
+      .pre-data strong { font: 600 clamp(24px, 5.5vw, 52px)/1.1 var(--display); letter-spacing: .035em; }
+      .pre-data span { font: 600 clamp(13px, 2vw, 18px)/1 var(--label); letter-spacing: .24em; }
+      .pre-data > * { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+      .pre-fire { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: clamp(130px, 29vh, 260px); pointer-events: none; opacity: 0; }
+      .pre-burning .pre-fire { opacity: 1; }
+      .pre-fire svg { display: block; width: 100%; height: 100%; transform-origin: center bottom; animation: pre-chama .53s ease-in-out infinite alternate; }
+      @keyframes pre-chama { from { transform: scaleY(.89) skewX(-1.5deg); } to { transform: scaleY(1.07) skewX(1.5deg); } }
       .pre-grao { position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grao .5s steps(4) infinite; }
-      .pre-conta { position: absolute; left: clamp(20px, 5vw, 72px); bottom: clamp(18px, 4vh, 44px); margin: 0; font: 600 clamp(56px, 11vw, 150px)/.8 "Chakra Petch", sans-serif; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
       .pre-barra { position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: #0b0101; }
       @keyframes grao { 0% { background-position: 0 0; } 25% { background-position: -40px 30px; } 50% { background-position: 30px -50px; } 75% { background-position: -20px -10px; } }
       .preloading { overflow: hidden; }
       @media (prefers-reduced-motion: reduce) {
         .pre-grao { animation: none; }
-        .pre-cruz svg { -webkit-mask-image: none; mask-image: none; }
+        .pre-mandibula, .pre-fire svg { animation: none; }
+        .pre-fire { display: none; }
       }
       /* Destaque da chamada para o cartaz e contraste da seção de patrocínio */
       .patrocinio { background: #8c0103; border-top-color: #a61919; }
@@ -61,7 +71,16 @@
       }
     </style>
     <script>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      function natalMetalTopo() {
+        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+      natalMetalTopo();
+      document.addEventListener("DOMContentLoaded", natalMetalTopo, { once: true });
+      window.addEventListener("pageshow", (e) => { if (e.persisted || document.body.classList.contains("preloading")) natalMetalTopo(); });
       window.addEventListener("natalmetal:entrou", () => {
+        natalMetalTopo();
         const guizo = document.querySelector("[data-poster-open]");
         if (!guizo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         guizo.classList.add("guizo-chamada");
@@ -75,10 +94,44 @@
   </head>
   <body class="preloading">
     <div class="preloader" data-preloader role="progressbar" aria-label="Carregando o Natal Metal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="pre-cruz" aria-hidden="true" data-sinos><svg viewBox="0 0 180 280" focusable="false"><path d="M75 0H105V176H180V206H105V280H75V206H0V176H75Z"/></svg></div>
+      <div class="pre-ritual" aria-hidden="true" data-sinos>
+        <svg class="pre-cruz" viewBox="0 0 300 380" focusable="false"><path d="M131 54H169V223H240V261H169V340H131V261H60V223H131Z"/></svg>
+        <div class="pre-caveira">
+          <svg viewBox="0 0 180 150" focusable="false">
+            <defs><linearGradient id="pre-osso" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4e8e5"/><stop offset="1" stop-color="#a89384"/></linearGradient></defs>
+            <g fill="#160202" stroke="#d0baaa" stroke-width="2.5" stroke-linejoin="round"><path d="M14 43Q25 48 40 32L55 12Q90 26 125 12L140 32Q155 48 166 43L151 58Q90 74 29 58Z"/></g>
+            <path d="M78 27L102 43M102 27L78 43" stroke="#f4e8e5" stroke-width="4" stroke-linecap="round"/>
+            <path d="M90 20C83 20 80 25 80 30Q80 36 86 38V42H94V38Q100 36 100 30C100 25 97 20 90 20Z" fill="#f4e8e5"/>
+            <circle cx="86" cy="30" r="2" fill="#160202"/><circle cx="94" cy="30" r="2" fill="#160202"/>
+            <path d="M41 60C37 76 41 96 56 105L65 110V119H115V110L124 105C139 96 143 76 139 60Q90 70 41 60Z" fill="url(#pre-osso)" stroke="#1b0202" stroke-width="3"/>
+            <path d="M49 78Q60 69 76 80Q80 90 70 96Q56 100 51 91Z" fill="#150202"/>
+            <path d="M100 78L128 75L130 88Q125 101 112 96Q102 93 100 78Z" fill="#150202"/>
+            <path d="M101 79L140 64" stroke="#150202" stroke-width="5"/>
+            <path d="M90 93L83 105Q90 111 97 105Z" fill="#150202"/>
+            <path d="M66 117H114V133H66Z" fill="#180202"/>
+            <path d="M68 112H112V123H68Z" fill="#ebd9cc" stroke="#180202" stroke-width="2"/>
+            <path d="M79 112V123M90 112V123M101 112V123" stroke="#180202" stroke-width="2"/>
+            <g class="pre-mandibula"><path d="M64 124L67 138Q90 148 113 138L116 124L108 127H72Z" fill="url(#pre-osso)" stroke="#180202" stroke-width="3"/><path d="M76 125V134M85 126V136M95 126V136M104 125V134" stroke="#180202" stroke-width="2"/></g>
+          </svg>
+        </div>
+      </div>
       <div class="pre-grao" aria-hidden="true"></div>
-      <p class="pre-conta" aria-hidden="true" data-count>0</p>
+      <p hidden aria-hidden="true" data-count></p>
+      <div class="pre-data" aria-hidden="true"><strong>26 de dezembro</strong><span>2026</span></div>
       <span class="pre-barra" aria-hidden="true"></span>
+      <div class="pre-fire" aria-hidden="true" data-fire>
+        <svg viewBox="0 0 800 180" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="pre-fire-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8c0103" stop-opacity="0"/><stop offset=".48" stop-color="#b81502"/><stop offset=".82" stop-color="#ff650b"/><stop offset="1" stop-color="#ffe09b"/></linearGradient>
+            <linearGradient id="pre-fire-hot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff5b08" stop-opacity="0"/><stop offset=".56" stop-color="#ff8b17"/><stop offset="1" stop-color="#fff0bd"/></linearGradient>
+            <pattern id="pre-flame" width="200" height="180" patternUnits="userSpaceOnUse">
+              <path d="M0 180V103Q19 87 8 42Q38 62 36 111Q58 95 54 15Q82 39 84 105Q108 78 99 48Q129 69 124 128Q150 107 148 0Q181 44 174 105Q194 92 200 103V180Z" fill="url(#pre-fire-red)"/>
+              <path d="M0 180V150Q17 133 24 84Q40 111 40 151Q57 132 67 62Q84 101 83 143Q101 125 112 99Q125 124 126 154Q150 131 153 53Q176 106 176 148Q190 130 200 150V180Z" fill="url(#pre-fire-hot)"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="180" fill="url(#pre-flame)"/>
+        </svg>
+      </div>
     </div>
     <audio data-musica src="assets/intro-blackmetal.mp3" loop preload="auto"></audio>
     <a class="skip" href="#ingressos">Pular para os ingressos</a>
