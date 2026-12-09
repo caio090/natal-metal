@@ -23,10 +23,9 @@
       .pre-ritual svg { display: block; width: 100%; height: auto; overflow: visible; }
       .pre-cruz { fill: #0b0101; transform: translateY(calc(var(--p, 0) * -214px)); }
       .pre-bode { fill: #0b0101; }
-      .pre-cabeca { transform-origin: 142px 117px; animation: pre-mastiga .7s ease-in-out infinite; }
-      .pre-jaw { transform-origin: 139px 139px; animation: pre-mastiga-jaw .7s ease-in-out infinite; }
-      @keyframes pre-mastiga { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1.5deg); } }
-      @keyframes pre-mastiga-jaw { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+      .pre-cabeca { transform-origin: 186px 151px; }
+      .pre-jaw { transform-origin: 186px 142px; animation: pre-mastiga-jaw .7s ease-in-out infinite; }
+      @keyframes pre-mastiga-jaw { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
       .pre-data { position: absolute; left: 50%; bottom: clamp(40px, 10vh, 100px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); text-align: center; font: 600 clamp(14px, 3.7vw, 24px)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; }
       .pre-data span { color: rgba(244,232,229,.22); position: relative; display: block; }
       .pre-data span::after { content: attr(data-text); position: absolute; inset: 0; color: #fff; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
@@ -100,14 +99,18 @@
           <g clip-path="url(#pre-bite)"><path class="pre-cruz" d="M173 151H199V278H249V304H199V365H173V304H123V278H173Z"/></g>
           <g class="pre-bode">
             <g class="pre-cabeca">
-              <!-- Dois chifres, orelha e cabeça de perfil: uma única silhueta, sem textura ilustrada. -->
-              <path d="M112 112C83 82 83 48 106 24C111 18 119 11 131 7C109 33 105 66 130 87L143 100Z"/>
-              <path d="M141 98C134 65 147 29 176 13C162 37 159 63 165 89L171 104Z"/>
-              <path d="M122 101C103 91 86 90 67 99C85 114 99 120 118 115Z"/>
-              <path d="M104 114C112 94 128 87 147 91C165 93 177 105 181 119L205 138Q212 144 205 150L184 152L167 140Q160 151 148 156L144 178L135 169L129 187L120 165Q99 165 91 183L79 193Q89 168 95 145Z"/>
-              <path d="M150 116Q161 111 169 118Q162 123 151 120Z" fill="#8c0103"/>
+              <!-- Cabeça frontal, centrada no eixo da cruz, com chifres espelhados. -->
+              <path d="M151 79C127 72 105 52 91 28C79 8 78 -12 88 -31C64 -12 61 17 73 45C83 69 105 93 136 103Z"/>
+              <path d="M151 79C127 72 105 52 91 28C79 8 78 -12 88 -31C64 -12 61 17 73 45C83 69 105 93 136 103Z" transform="translate(372 0) scale(-1 1)"/>
+              <path d="M143 94C116 76 93 77 67 83C79 100 106 116 138 111Z"/>
+              <path d="M143 94C116 76 93 77 67 83C79 100 106 116 138 111Z" transform="translate(372 0) scale(-1 1)"/>
+              <path d="M186 64C165 61 147 69 137 85L132 103L139 121L151 132L162 146Q166 151 176 151H196Q206 151 210 146L221 132L233 121L240 103L235 85C225 69 207 61 186 64Z"/>
+              <path d="M144 99Q156 89 171 105L162 110Q151 109 144 99Z" fill="#8c0103"/>
+              <path d="M144 99Q156 89 171 105L162 110Q151 109 144 99Z" fill="#8c0103" transform="translate(372 0) scale(-1 1)"/>
+              <path d="M174 132Q186 127 198 132L192 138H180Z" fill="#8c0103"/>
+              <path d="M167 143Q186 146 205 143L201 148Q186 150 171 148Z" fill="#8c0103"/>
             </g>
-            <path class="pre-jaw" d="M145 141Q161 147 182 149L201 150Q199 159 191 162L174 159Q156 161 145 154Z"/>
+            <path class="pre-jaw" d="M163 147Q186 153 209 147L204 156L196 160L193 170L186 180L179 170L176 160L168 156Z"/>
           </g>
         </svg>
       </div>
