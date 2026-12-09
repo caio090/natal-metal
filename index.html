@@ -23,6 +23,9 @@
       .pre-ritual svg { display: block; width: 100%; height: auto; overflow: visible; }
       .pre-cruz { fill: #0b0101; transform: translateY(calc(var(--p, 0) * -214px)); }
       .pre-bode { fill: #0b0101; }
+      .pre-olho { filter: drop-shadow(0 0 2px #ff7009); animation: pre-olho-brasa .8s ease-in-out infinite alternate; }
+      .pre-olho-direito { animation-delay: -.35s; }
+      @keyframes pre-olho-brasa { from { opacity: .78; } to { opacity: 1; } }
       .pre-cabeca { transform-origin: 186px 151px; }
       .pre-jaw { transform-origin: 186px 142px; animation: pre-mastiga-jaw .7s ease-in-out infinite; }
       @keyframes pre-mastiga-jaw { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
@@ -39,7 +42,7 @@
       .preloading { overflow: hidden; }
       @media (prefers-reduced-motion: reduce) {
         .pre-grao { animation: none; }
-        .pre-cabeca, .pre-jaw { animation: none; }
+        .pre-cabeca, .pre-jaw, .pre-olho { animation: none; }
         .pre-fire { display: none; }
       }
       /* Destaque da chamada para o cartaz e contraste da seção de patrocínio */
@@ -57,7 +60,17 @@
         .guizo-sino { width: 40px; height: 46px; }
         .guizo-tag { font-size: 18px; padding: 6px 9px; }
       }
+      .guizo-mao { position: fixed; z-index: 39; width: 64px; height: auto; pointer-events: none; opacity: 0; filter: drop-shadow(1px 4px 3px rgba(0,0,0,.65)); }
+      .guizo-mao svg { display: block; width: 100%; height: auto; }
       @media (prefers-reduced-motion: no-preference) {
+        .guizo-mao.demonstrar { animation: guizo-toque 2s cubic-bezier(.35,0,.25,1) both; }
+        @keyframes guizo-toque {
+          0% { opacity: 0; transform: translate(18px,30px) rotate(10deg); }
+          26% { opacity: 1; transform: translate(0,0) rotate(0); }
+          35% { opacity: 1; transform: translate(0,-7px) scale(.96); }
+          46%, 63% { opacity: 1; transform: translate(0,4px) rotate(0); }
+          100% { opacity: 0; transform: translate(18px,32px) rotate(8deg); }
+        }
         .guizo.guizo-chamada { animation: guizo-chamada 2.1s ease-in-out; }
         @keyframes guizo-chamada {
           0%, 100% { rotate: 0deg; }
@@ -81,9 +94,40 @@
       window.addEventListener("natalmetal:entrou", () => {
         natalMetalTopo();
         const guizo = document.querySelector("[data-poster-open]");
-        if (!guizo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        guizo.classList.add("guizo-chamada");
-        guizo.addEventListener("animationend", () => guizo.classList.remove("guizo-chamada"), { once: true });
+        const mao = document.querySelector("[data-guizo-mao]");
+        const hero = document.querySelector(".hero");
+        if (!guizo || !mao || !hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let cancelado = false, inicio, toque, fim;
+        const limpar = () => {
+          cancelado = true;
+          clearTimeout(inicio); clearTimeout(toque); clearTimeout(fim);
+          mao.classList.remove("demonstrar");
+          mao.hidden = true;
+          window.removeEventListener("scroll", verificar);
+          window.removeEventListener("resize", limpar);
+          guizo.removeEventListener("click", limpar);
+        };
+        const verificar = () => {
+          if (scrollY > 80 || hero.getBoundingClientRect().bottom < innerHeight * .6 || guizo.classList.contains("recolhido")) limpar();
+        };
+        window.addEventListener("scroll", verificar, { passive: true });
+        window.addEventListener("resize", limpar, { once: true });
+        guizo.addEventListener("click", limpar, { once: true });
+        inicio = setTimeout(() => {
+          verificar();
+          if (cancelado || guizo.getAttribute("aria-expanded") === "true") { limpar(); return; }
+          const r = guizo.querySelector(".guizo-tag").getBoundingClientRect();
+          mao.style.left = Math.max(4, Math.min(innerWidth - 66, r.left + r.width * .52 - 22)) + "px";
+          mao.style.top = (r.bottom - 8) + "px";
+          mao.hidden = false;
+          mao.classList.add("demonstrar");
+          toque = setTimeout(() => {
+            if (cancelado) return;
+            guizo.classList.add("guizo-chamada");
+            guizo.addEventListener("animationend", () => guizo.classList.remove("guizo-chamada"), { once: true });
+          }, 700);
+          fim = setTimeout(limpar, 2050);
+        }, 450);
       }, { once: true });
     </script>
     <script src="som.js"></script>
@@ -94,8 +138,8 @@
   <body class="preloading">
     <div class="preloader" data-preloader role="progressbar" aria-label="Carregando o Natal Metal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="pre-ritual" aria-hidden="true" data-sinos>
-        <svg viewBox="0 0 330 365" focusable="false">
-          <defs><clipPath id="pre-bite"><path d="M0 151H330V365H0Z"/></clipPath></defs>
+        <svg viewBox="21 -35 330 400" focusable="false">
+          <defs><clipPath id="pre-bite"><path d="M0 151H330V365H0Z"/></clipPath><linearGradient id="pre-eye-fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e53b05"/><stop offset=".48" stop-color="#ff810c"/><stop offset="1" stop-color="#ffdc83"/></linearGradient></defs>
           <g clip-path="url(#pre-bite)"><path class="pre-cruz" d="M173 151H199V278H249V304H199V365H173V304H123V278H173Z"/></g>
           <g class="pre-bode">
             <g class="pre-cabeca">
@@ -105,8 +149,8 @@
               <path d="M143 94C116 76 93 77 67 83C79 100 106 116 138 111Z"/>
               <path d="M143 94C116 76 93 77 67 83C79 100 106 116 138 111Z" transform="translate(372 0) scale(-1 1)"/>
               <path d="M186 64C165 61 147 69 137 85L132 103L139 121L151 132L162 146Q166 151 176 151H196Q206 151 210 146L221 132L233 121L240 103L235 85C225 69 207 61 186 64Z"/>
-              <path d="M144 99Q156 89 171 105L162 110Q151 109 144 99Z" fill="#8c0103"/>
-              <path d="M144 99Q156 89 171 105L162 110Q151 109 144 99Z" fill="#8c0103" transform="translate(372 0) scale(-1 1)"/>
+              <g class="pre-olho"><path d="M144 99Q150 97 149 91Q156 94 157 88Q161 98 171 105L162 110Q151 109 144 99Z" fill="url(#pre-eye-fire)"/><path d="M154 103Q157 97 160 99L165 105L161 107Z" fill="#ffe3a1"/></g>
+              <g transform="translate(372 0) scale(-1 1)"><g class="pre-olho pre-olho-direito"><path d="M144 99Q150 97 149 91Q156 94 157 88Q161 98 171 105L162 110Q151 109 144 99Z" fill="url(#pre-eye-fire)"/><path d="M154 103Q157 97 160 99L165 105L161 107Z" fill="#ffe3a1"/></g></g>
               <path d="M174 132Q186 127 198 132L192 138H180Z" fill="#8c0103"/>
               <path d="M167 143Q186 146 205 143L201 148Q186 150 171 148Z" fill="#8c0103"/>
             </g>
@@ -141,6 +185,28 @@
       </svg>
       <span class="guizo-tag"><span>Veja as</span> <span>atrações aqui</span></span>
     </button>
+
+    <div class="guizo-mao" data-guizo-mao aria-hidden="true" hidden>
+      <svg viewBox="0 0 64 88" focusable="false">
+        <g fill="#efe4dc" stroke="#21100e" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M20 8Q19 2 23 2Q28 2 28 8L28 17Q25 20 21 17Z"/>
+          <path d="M21 20Q25 22 28 20L29 30Q26 34 22 31Z"/>
+          <path d="M23 34Q27 36 30 33L32 44L25 48Z"/>
+          <path d="M33 40Q34 35 39 37L43 45L38 49Z"/>
+          <path d="M43 46Q47 43 51 47L54 54L48 57Z"/>
+          <path d="M51 56Q56 53 59 58L58 65L51 66Z"/>
+          <path d="M22 50Q16 39 11 43Q7 45 11 51L18 62L24 64Z"/>
+          <path d="M26 48L32 45L36 62L31 72L25 69Z"/>
+          <path d="M35 48L40 50L44 65L37 72L34 66Z"/>
+          <path d="M44 53L49 58L51 69L45 73L42 67Z"/>
+          <path d="M52 65L57 67L54 75L49 77L47 72Z"/>
+          <path d="M25 72L31 74L36 79L34 85L27 82Z"/>
+          <path d="M37 74L43 75L48 79L44 85L37 84Z"/>
+          <path d="M30 84L35 83L40 87H30Z"/>
+          <path d="M44 84L49 82L54 87H44Z"/>
+        </g>
+      </svg>
+    </div>
 
     <button class="som" type="button" aria-pressed="false" data-som aria-label="Ligar o som">
       <span class="som-barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
