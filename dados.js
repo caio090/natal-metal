@@ -57,8 +57,8 @@ window.NATAL_METAL = {
   ],
 
   // URL do webhook (n8n → planilha) que recebe os pedidos.
-  // Vazio: no localhost o formulário funciona em modo de teste; publicado, a venda fica fechada.
-  envioPedidos: "",
+  // Fluxo "NATAL METAL | Site → Planilha" no n8n da Lokat. Vazio: o pedido vai pelo WhatsApp (whatsappVendas).
+  envioPedidos: "https://awkwardlookingoctopus-n8n.cloudfy.live/webhook/natal-metal",
 
   // WhatsApp da Lokat (só números, com 55). Enquanto o webhook não existe, o pedido e o contato
   // de patrocínio abrem uma conversa com esse número, com a mensagem pronta.
