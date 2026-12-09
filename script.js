@@ -397,6 +397,25 @@ function validar() {
   return !primeiroErro;
 }
 
+
+// Evita envio repetido: o mesmo pedido em até 30 minutos pede confirmação antes de sair de novo.
+const JANELA_REPETIDO = 30 * 60 * 1000;
+function envioRecente(chave) {
+  try {
+    const vistos = JSON.parse(localStorage.getItem("nm-envios") || "{}");
+    const t = vistos[chave];
+    return t && Date.now() - t < JANELA_REPETIDO ? Math.max(1, Math.round((Date.now() - t) / 60000)) : 0;
+  } catch { return 0; }
+}
+function marcarEnvio(chave) {
+  try {
+    const vistos = JSON.parse(localStorage.getItem("nm-envios") || "{}");
+    Object.keys(vistos).forEach((k) => { if (Date.now() - vistos[k] > JANELA_REPETIDO) delete vistos[k]; });
+    vistos[chave] = Date.now();
+    localStorage.setItem("nm-envios", JSON.stringify(vistos));
+  } catch {}
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!selecionado || submit.disabled || !validar()) return;
@@ -413,6 +432,13 @@ form.addEventListener("submit", async (e) => {
     whatsapp: zap.value.replace(/\D/g, ""),
   };
 
+  const chavePedido = ["ingresso", pedido.whatsapp, pedido.lote, q].join("|");
+  const haMin = envioRecente(chavePedido);
+  if (haMin && !window.confirm(`Você já enviou esse mesmo pedido há ${haMin} min e ele chegou para a produção. Quer enviar de novo mesmo assim?`)) {
+    note.textContent = "Seu pedido já foi recebido. A produção vai te chamar no WhatsApp para finalizar o pagamento.";
+    return;
+  }
+
   if (vendaConectada) {
     submit.disabled = true;
     submit.textContent = "Enviando…";
@@ -427,6 +453,7 @@ form.addEventListener("submit", async (e) => {
       return;
     }
   }
+  marcarEnvio(chavePedido);
 
   const primeiroNome = pedido.nome.split(/\s+/)[0];
   const pelaConversa = !vendaConectada && zapVendas;
@@ -496,6 +523,12 @@ pForm.addEventListener("submit", async (e) => {
     forma: pForm.elements.forma.value,
     mensagem: pForm.elements.mensagem.value.trim(),
   };
+  const chaveContato = ["patrocinio", contato.whatsapp, contato.marca.toLowerCase()].join("|");
+  const haMinP = envioRecente(chaveContato);
+  if (haMinP && !window.confirm(`Você já mandou esse contato há ${haMinP} min e ele chegou para a produção. Quer enviar de novo mesmo assim?`)) {
+    $("[data-pnote]").textContent = "Seu contato já foi recebido. A produção vai te chamar no WhatsApp.";
+    return;
+  }
   const conectado = Boolean(D.envioPedidos);
   if (conectado) {
     pSubmit.disabled = true;
@@ -519,6 +552,7 @@ pForm.addEventListener("submit", async (e) => {
     $("[data-pnote]").append("O formulário abre em breve. Por enquanto, chama a gente no ", a, ".");
     return;
   }
+  marcarEnvio(chaveContato);
   $("[data-pdone-text]").textContent = `Valeu, ${contato.nome.split(/\s+/)[0]}. A produção vai chamar no WhatsApp ${pZap.value} para montar a ativação da ${contato.marca}.`;
   if (!conectado && zapVendas) $("[data-pdone-text]").textContent = `Valeu, ${contato.nome.split(/\s+/)[0]}. Abrimos o WhatsApp da produção com seus dados prontos. É só tocar em enviar.`;
   $("[data-pdone-test]").hidden = conectado || Boolean(zapVendas);
