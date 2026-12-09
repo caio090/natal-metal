@@ -158,7 +158,7 @@ p { margin: 0; }
 .footer-credito { margin-top: 14px; font-size: 13px; color: #7a5e5a; }
 
 /* Guizo flutuante: abre o cartaz das atrações */
-.guizo { position: fixed; z-index: 35; top: var(--top); right: clamp(14px, 2.6vw, 44px); display: flex; flex-direction: column; align-items: center; padding: 0 6px 6px; border: 0; background: none; cursor: pointer; color: var(--black); transform-origin: 50% 0; will-change: transform; transition: translate .7s cubic-bezier(.7,0,.3,1); }
+.guizo { position: fixed; z-index: 35; top: var(--top); right: clamp(20px, 11vw, 170px); display: flex; flex-direction: column; align-items: center; padding: 0 6px 6px; border: 0; background: none; cursor: pointer; color: var(--black); transform-origin: 50% 0; will-change: transform; transition: translate .7s cubic-bezier(.7,0,.3,1); }
 .guizo.recolhido { translate: 0 -160px; pointer-events: none; }
 .guizo-fio { width: 1px; height: var(--fio, 30px); background: linear-gradient(rgba(90, 10, 8, 0), #4a0705 40%, #2a0302); }
 .guizo-sino { width: 30px; height: 34px; margin-top: -2px; filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .75)); }
@@ -263,7 +263,7 @@ p { margin: 0; }
 }
 @media (max-width: 600px) {
   .hero-line { font-size: min(17px, 3.9vw); }
-  .guizo { right: 16px; }
+  .guizo { right: 18px; }
   .guizo-tag { font-size: 16px; }
   .footer { padding-bottom: 84px; }
   .som-txt { display: none; }
