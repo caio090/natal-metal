@@ -53,6 +53,9 @@ window.NATAL_METAL = {
       instagram: "apenas1testerecords",
       youtube: "https://www.youtube.com/watch?v=7Z1AGI0E6Ww",
       spotify: "https://open.spotify.com/artist/6HsG66YWiDKXwlYjbaR5uU",
+      spotifyRotulo: "Spotify O Breca",
+      spotify2: "https://open.spotify.com/artist/3bbiTa03oSTzqkopqXpriN",
+      spotify2Rotulo: "Spotify Resíduos orgânicos",
     },
   ],
 

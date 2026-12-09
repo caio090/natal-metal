@@ -273,9 +273,9 @@ p { margin: 0; }
 .band-ig { margin-top: 12px; font: 600 14px var(--label); letter-spacing: .08em; }
 .band-ig .rise { display: inline-flex; flex-wrap: wrap; gap: 6px 22px; }
 .band-ig a { color: var(--bone); text-decoration: none; text-transform: uppercase; letter-spacing: .12em; transition: color .2s; }
-.band-ig a[data-band-yt], .band-ig a[data-band-sp] { color: var(--red); }
+.band-ig a[data-band-yt], .band-ig a[data-band-sp], .band-ig a[data-band-sp2] { color: var(--red); }
 .band-ig a:hover { color: #fff; }
-.band-ig a[data-band-yt]::after, .band-ig a[data-band-sp]::after { content: " ↗"; }
+.band-ig a[data-band-yt]::after, .band-ig a[data-band-sp]::after, .band-ig a[data-band-sp2]::after { content: " ↗"; }
 .band-cta { margin-top: 28px; padding: 10px; margin-left: -10px; }
 @media (max-width: 760px) {
   .band-video { object-position: 50% 0; }

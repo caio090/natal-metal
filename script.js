@@ -228,7 +228,11 @@ function abrirBanda(a, i, botao) {
   yt.hidden = !a.youtube;
   if (a.youtube) yt.href = a.youtube;
   sp.hidden = !a.spotify;
-  if (a.spotify) { sp.href = a.spotify; sp.textContent = a.spotify.includes("open.spotify.com") ? "Spotify" : "Spotify e plataformas"; }
+  if (a.spotify) { sp.href = a.spotify; sp.textContent = a.spotifyRotulo || (a.spotify.includes("open.spotify.com") ? "Spotify" : "Spotify e plataformas"); }
+  // Segundo Spotify (ex.: especial com duas bandas)
+  const sp2 = $("[data-band-sp2]");
+  sp2.hidden = !a.spotify2;
+  if (a.spotify2) { sp2.href = a.spotify2; sp2.textContent = a.spotify2Rotulo || "Spotify"; }
   $("[data-band-links]").hidden = !a.instagram && !a.youtube && !a.spotify;
   modal.showModal();
   document.documentElement.style.overflow = "hidden";
