@@ -49,7 +49,7 @@ window.NATAL_METAL = {
       nome: "Especial “apenas1teste”",
       estilo: "Rock",
       origem: "Floriano, PI",
-      sobre: "Especial do Natal Metal com o projeto apenas1teste, que leva duas bandas ao palco: O Breca e Resíduos orgânicos. O Breca é formado por Wanderley Sousa na voz, Junior Vidigal na guitarra e Jonatha Carvalho no baixo. Em 2019, a banda lançou o EP “Simples”, com faixas como “Coisas Simples”, “Amor Fati” e “Dias Ruins”.",
+      sobre: "Especial do Natal Metal com o projeto apenas1teste, que leva duas bandas ao palco: O Breca e Resíduos orgânicos. O Breca é formado por Wanderley Sousa na voz, Junior Vidigal na guitarra e Jonatha Carvalho no baixo.",
       instagram: "apenas1testerecords",
       youtube: "https://www.youtube.com/watch?v=7Z1AGI0E6Ww",
       spotify: "https://open.spotify.com/artist/6HsG66YWiDKXwlYjbaR5uU",
