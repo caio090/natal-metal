@@ -87,7 +87,7 @@ if (!atracoes.length) {
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "poster-band";
+    b.className = a.nome.length > 18 ? "poster-band longo" : "poster-band";
     b.setAttribute("aria-haspopup", "dialog");
     const t = document.createElement("span");
     t.textContent = colar(a.nome);
