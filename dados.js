@@ -1,7 +1,7 @@
 // Fonte única dos dados do evento. A página lê tudo daqui.
 // Campo vazio aparece como "a anunciar"; lista vazia mostra o estado de "em breve".
 window.NATAL_METAL = {
-  data: "",            // ex.: "Sábado, 19 de dezembro"
+  data: "Sábado, 26 de dezembro",
   abertura: "",        // ex.: "19h"
   local: "",           // ex.: "Nome do espaço"
   cidade: "Floriano, PI",
