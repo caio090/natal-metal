@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#8c0103">
+    <title>Abrindo o WhatsApp | Natal Metal 2026</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <style>
+      html, body { margin: 0; height: 100%; }
+      body { display: grid; place-items: center; background: #0b0101; color: #f4e8e5; font: 500 17px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+      h1 { margin: 0 0 8px; font-size: 22px; }
+      p { margin: 0 0 22px; color: #c9b8b5; }
+      a { display: inline-block; padding: 14px 26px; background: #900808; color: #f4e8e5; text-decoration: none; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 data-titulo>Abrindo o WhatsApp…</h1>
+      <p data-texto>A mensagem já vai pronta. É só revisar e enviar.</p>
+      <a data-abrir href="#" hidden>Abrir conversa</a>
+    </main>
+    <script>
+      // Link curto dos avisos do n8n. O site decide a saudação pelo tipo:
+      // t=i ingresso (n nome, q quantidade, l lote, v total) · t=p patrocínio (n nome, m marca) · w WhatsApp
+      (function () {
+        const p = new URLSearchParams(location.search);
+        let tel = (p.get("w") || "").replace(/\D/g, "");
+        if (tel.length === 10 || tel.length === 11) tel = "55" + tel;
+        const nome = (p.get("n") || "").trim().split(/\s+/)[0];
+        const ola = nome ? `Olá, ${nome}! Tudo bem?` : "Olá! Tudo bem?";
+        let msg;
+        if (p.get("t") === "p") {
+          const marca = (p.get("m") || "").trim();
+          msg = `${ola} Aqui é da produção do Natal Metal 2026 🤘 Recebemos o interesse ${marca ? "da " + marca : "da sua marca"} em apoiar o evento. Vamos conversar sobre como sua marca pode estar com a gente nessa noite?`;
+        } else {
+          const q = parseInt(p.get("q"), 10) || 1;
+          const lote = (p.get("l") || "").trim();
+          const total = (p.get("v") || "").trim();
+          msg = `${ola} Aqui é da produção do Natal Metal 2026 🤘 Recebemos seu pedido de ${q === 1 ? "1 ingresso" : q + " ingressos"}${lote ? " do " + lote : ""}${total ? ", total de R$ " + total : ""}. Vou te passar os dados do pagamento para garantir seu ingresso.`;
+        }
+        const a = document.querySelector("[data-abrir]");
+        if (tel.length < 12) {
+          document.querySelector("[data-titulo]").textContent = "Número inválido";
+          document.querySelector("[data-texto]").textContent = "Esse link não trouxe um WhatsApp válido. Confira o número na planilha.";
+          return;
+        }
+        const destino = `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+        a.href = destino;
+        a.hidden = false;
+        location.replace(destino);
+      })();
+    </script>
+  </body>
+</html>
