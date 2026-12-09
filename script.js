@@ -168,11 +168,13 @@ if (!reduced) {
     const brisa = Math.sin(t / 1700) * 2.6;                          // vaivém leve de sempre
     vel += (-(ang - brisa) * 26 - vel * 2.6) * dt;                   // mola + amortecimento
     ang = Math.max(-22, Math.min(22, ang + vel * dt));
+    // leituras de layout primeiro, escritas depois: evita recalcular a página duas vezes por quadro
     const total = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const recolher = secoesForm.some((sec) => { const r = sec.getBoundingClientRect(); return r.top < innerHeight * 0.35 && r.bottom > innerHeight * 0.5; });
     posterOpen.style.setProperty("--fio", `${30 + Math.min(1, y / total) * 46}px`);
     posterOpen.style.transform = `rotate(${(-ang).toFixed(2)}deg)`;
     // na seção de ingressos o guizo sobe e some atrás do topo, para não cobrir o formulário
-    posterOpen.classList.toggle("recolhido", secoesForm.some((sec) => { const r = sec.getBoundingClientRect(); return r.top < innerHeight * 0.35 && r.bottom > innerHeight * 0.5; }));
+    posterOpen.classList.toggle("recolhido", recolher);
     requestAnimationFrame(pendulo);
   }
   requestAnimationFrame(pendulo);

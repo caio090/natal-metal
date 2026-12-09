@@ -10,18 +10,24 @@ module.exports = (req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     return res.end("Esse link não trouxe um WhatsApp válido. Confira o número na planilha.");
   }
-  const nome = (p.get("n") || "").trim().split(/\s+/)[0];
-  const ola = nome ? `Olá, ${nome}! Tudo bem?` : "Olá! Tudo bem?";
-  let msg;
+  // Valores vindos do link: sem asterisco/sublinhado (não quebram o negrito do WhatsApp) e com tamanho limitado
+  const limpo = (v, max = 60) => String(v || "").replace(/[*_~`]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+  const nome = limpo(p.get("n")).split(" ")[0];
+  const ola = nome ? `Olá, *${nome}*! Tudo bem?` : "Olá! Tudo bem?";
+  const linhas = [ola, "", "Aqui é da produção do *Natal Metal 2026* 🤘", ""];
   if (p.get("t") === "p") {
-    const marca = (p.get("m") || "").trim();
-    msg = `${ola} Aqui é da produção do Natal Metal 2026 🤘 Recebemos o interesse ${marca ? "da " + marca : "da sua marca"} em apoiar o evento. Vamos conversar sobre como sua marca pode estar com a gente nessa noite?`;
+    const marca = limpo(p.get("m"));
+    linhas.push(`Recebemos o interesse ${marca ? `da *${marca}*` : "da sua marca"} em apoiar o evento.`, "", "Vamos conversar sobre como sua marca pode estar com a gente nessa noite?");
   } else {
-    const q = parseInt(p.get("q"), 10) || 1;
-    const lote = (p.get("l") || "").trim();
-    const total = (p.get("v") || "").trim();
-    msg = `${ola} Aqui é da produção do Natal Metal 2026 🤘 Recebemos seu pedido de ${q === 1 ? "1 ingresso" : q + " ingressos"}${lote ? " do " + lote : ""}${total ? ", total de R$ " + total : ""}. Vou te passar os dados do pagamento para garantir seu ingresso.`;
+    const q = Math.min(99, Math.max(1, parseInt(p.get("q"), 10) || 1));
+    const lote = limpo(p.get("l"), 30);
+    const total = limpo(p.get("v"), 12).replace(/[^\d.,]/g, "");
+    linhas.push("Recebemos seu pedido:", `*Quantidade:* ${q === 1 ? "1 ingresso" : q + " ingressos"}`);
+    if (lote) linhas.push(`*Lote:* ${lote}`);
+    if (total) linhas.push(`*Total:* R$ ${total}`);
+    linhas.push("", "Vou te passar os dados do pagamento para garantir seu ingresso.");
   }
+  const msg = linhas.join("\n");
   res.statusCode = 302;
   res.setHeader("Location", `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`);
   res.setHeader("Cache-Control", "no-store");
