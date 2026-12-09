@@ -16,6 +16,32 @@
     if (!el) { document.body.classList.remove("preloading"); entrouEvento(); return; }
     if (params.has("nopre")) { el.remove(); document.body.classList.remove("preloading"); entrouEvento(); return; }
     const fire = el.querySelector("[data-fire]");
+    const lascas = [...el.querySelectorAll("[data-pre-lascas] path")];
+    const vetores = [[-34, -9], [28, -17], [-19, -23], [41, 3], [-42, 8], [17, -7], [-12, 4]];
+    const limitar = (n) => Math.max(0, Math.min(1, n));
+    const suave = (n) => { const a = limitar(n); return a*a*(3-2*a); };
+    function mastigar(p) {
+      if (reduced) return;
+      const ciclo = Math.min(7.999999, p*8);
+      const n = Math.floor(ciclo), f = ciclo - n;
+      // Abre a mandíbula, arranca um trecho da cruz e fecha; a data mantém o avanço contínuo.
+      const mordida = suave((f-.25)/.25);
+      const abertura = suave(f/.24)*(1-suave((f-.30)/.23));
+      el.style.setProperty("--bite", ((n+mordida)/8).toFixed(5));
+      el.style.setProperty("--jaw", abertura.toFixed(3));
+      lascas.forEach((lasca,i) => {
+        const delay = .38+(i%3)*.045;
+        const t = (f-delay)/(.60-delay+.25);
+        if(t<=0 || t>=1 || p>=1) { lasca.style.opacity="0"; return; }
+        const [vx,vy]=vetores[i];
+        const flip = n%2 ? -1 : 1;
+        const x=186+(i%3-1)*6+vx*t*flip;
+        const y=152+(i%2)*3+vy*t+46*t*t;
+        const rot=(i%2 ? 1 : -1)*(30+n*11+110*t);
+        lasca.setAttribute("transform","translate("+x.toFixed(2)+" "+y.toFixed(2)+") rotate("+rot.toFixed(1)+")");
+        lasca.style.opacity=(Math.min(1,t*9)*(1-suave((t-.48)/.52))*.9).toFixed(3);
+      });
+    }
     // Mantém o ritual proporcional ao tempo mínimo, mesmo com os recursos em cache.
     let valor = 0;
     let antes = performance.now();
@@ -27,6 +53,7 @@
       valor += (alvo - valor) * (1 - Math.pow(0.92, dt / 16.7));
       if (alvo === 100 && valor > 99.4) valor = 100;
       el.style.setProperty("--p", (valor / 100).toFixed(3));
+      mastigar(valor / 100);
       el.setAttribute("aria-valuenow", Math.floor(valor));
       if (valor >= 100 && passou >= MIN) return sair();
       requestAnimationFrame(contar);
