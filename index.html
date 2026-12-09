@@ -49,7 +49,10 @@
 
     <header class="topbar" data-topbar>
       <a class="brand" href="#topo" aria-label="Natal Metal, voltar ao topo">Natal Metal</a>
-      <a class="topbar-link" href="#ingressos">Ingressos</a>
+      <nav class="topbar-nav" aria-label="Seções">
+        <a class="topbar-texto" href="#patrocinio">Seja patrocinador</a>
+        <a class="topbar-link" href="#ingressos">Ingressos</a>
+      </nav>
     </header>
 
     <button class="guizo" type="button" aria-haspopup="dialog" aria-controls="cartaz" aria-expanded="false" data-poster-open>
@@ -158,9 +161,74 @@
         <div class="wrap scene-grid">
           <h2 id="scene-title">Natal no talo</h2>
           <div class="scene-text">
-            <p>Quatro bandas de Floriano no mesmo palco, do jeito que a cena de rua sempre fez: barulho alto e roda punk.</p>
+            <p>Quatro bandas no mesmo palco, do jeito que o roqueiro sempre fez: barulho alto e roda punk.</p>
             <p>Hardcore, thrash, death metal e rock na noite mais sombria do seu Natal.</p>
             <a class="btn btn-red" href="#ingressos">Garantir ingresso</a>
+          </div>
+        </div>
+      </section>
+      <section class="patrocinio" id="patrocinio" aria-labelledby="patro-title">
+        <div class="wrap patro-grid">
+          <div class="patro-side">
+            <h2 id="patro-title">Seja patrocinador</h2>
+            <p class="patro-sub">Sua marca no Natal Metal.</p>
+            <p class="lead">O rock de Floriano sempre se bancou no braço: banda carregando equipamento, galera dividindo a gasolina, loja da cidade bancando o cartaz. Quem apoia essa cena é lembrado por ela.</p>
+            <p class="lead">Coloque sua marca na noite mais sombria do Natal e fale direto com quem vive o underground da cidade.</p>
+            <ul class="patro-lista">
+              <li><strong>Marca no evento</strong><span>Cartaz, redes do Natal Metal e palco.</span></li>
+              <li><strong>Ativação no local</strong><span>Estande, degustação, sorteio ou a ação que fizer sentido pra sua marca.</span></li>
+              <li><strong>Apoio em produto ou serviço</strong><span>Bebida, equipamento, transporte, gráfica. Tudo conta.</span></li>
+            </ul>
+            <p class="patro-nota">A gente monta a cota junto com você, do tamanho que couber no seu bolso.</p>
+          </div>
+
+          <div class="order patro-card">
+            <form class="order-form" id="patro-form" novalidate>
+              <h3>Apoie a cena</h3>
+              <p class="order-lot">Deixe seu contato. A produção te chama no WhatsApp para fechar a ativação.</p>
+              <div class="field">
+                <label for="p-nome">Seu nome</label>
+                <input id="p-nome" name="nome" type="text" autocomplete="name" required>
+                <p class="error" data-perror-for="nome" hidden>Escreva nome e sobrenome.</p>
+              </div>
+              <div class="field">
+                <label for="p-marca">Marca ou empresa</label>
+                <input id="p-marca" name="marca" type="text" autocomplete="organization" required>
+                <p class="error" data-perror-for="marca" hidden>Diga o nome da marca.</p>
+              </div>
+              <div class="field-duo">
+                <div class="field">
+                  <label for="p-whatsapp">WhatsApp</label>
+                  <input id="p-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(89) 90000-0000" maxlength="16" required>
+                  <p class="error" data-perror-for="whatsapp" hidden>Número com DDD.</p>
+                </div>
+                <div class="field">
+                  <label for="p-insta">Instagram da marca</label>
+                  <input id="p-insta" name="instagram" type="text" placeholder="@suamarca" autocapitalize="off">
+                </div>
+              </div>
+              <div class="field">
+                <label for="p-forma">Como quer apoiar</label>
+                <select id="p-forma" name="forma">
+                  <option>Cota em dinheiro</option>
+                  <option>Ativação no local</option>
+                  <option>Produto ou serviço</option>
+                  <option>Ainda não sei, quero conversar</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-msg">Recado (opcional)</label>
+                <textarea id="p-msg" name="mensagem" rows="3" placeholder="Conta a ideia da sua marca"></textarea>
+              </div>
+              <button class="btn btn-red btn-block" type="submit" data-psubmit>Quero apoiar o rock</button>
+              <p class="order-note" data-pnote></p>
+            </form>
+
+            <div class="order-done" data-pdone role="status" tabindex="-1" hidden>
+              <h3>Recebido.</h3>
+              <p data-pdone-text></p>
+              <p class="done-test" data-pdone-test hidden>Modo de teste: a planilha ainda não está conectada, então este contato não foi registrado.</p>
+            </div>
           </div>
         </div>
       </section>

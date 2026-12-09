@@ -15,7 +15,7 @@ Abra `http://localhost:4173`.
 ## Onde mudar os dados
 
 Tudo sai de `dados.js`: data, local, lotes, atrações e o endereço que recebe os pedidos.
-Os preços que estão lá (R$ 30 e R$ 40) são **exemplo** e precisam ser trocados antes de publicar.
+Hoje o 1º lote está a R$ 15 e o 2º lote está como "em breve".
 
 ## Pedidos (n8n → planilha)
 
@@ -23,15 +23,27 @@ O formulário pede lote, quantidade, nome e WhatsApp e envia por POST em JSON pa
 `envioPedidos`:
 
 ```json
-{ "data_pedido": "ISO", "lote": "1º lote", "preco_unitario": 30, "quantidade": 2,
-  "total": 60, "nome": "Nome Sobrenome", "whatsapp": "89999998888" }
+{ "tipo": "ingresso", "data_pedido": "ISO", "lote": "1º lote", "preco_unitario": 15,
+  "quantidade": 2, "total": 30, "nome": "Nome Sobrenome", "whatsapp": "89999998888" }
 ```
+
+O formulário "Seja patrocinador" usa o **mesmo** webhook, com `tipo: "patrocinio"`. No n8n,
+um nó Switch pelo campo `tipo` manda ingresso para a aba de pedidos e patrocínio para a aba
+Patrocinadores da mesma planilha:
+
+```json
+{ "tipo": "patrocinio", "data_contato": "ISO", "nome": "Nome Sobrenome", "marca": "Loja X",
+  "whatsapp": "89999998888", "instagram": "lojax", "forma": "Cota em dinheiro",
+  "mensagem": "texto livre ou vazio" }
+```
+
+Publicado sem webhook, o formulário de patrocínio não registra nada e indica o Instagram do evento.
 
 Sem `envioPedidos` preenchido:
 - no localhost o formulário funciona em modo de teste e avisa que nada foi registrado;
 - publicado, o botão fica como "Venda abre em breve", para o site não fingir que recebeu pedido.
 
-Depois do envio, a pessoa vê "Pedido enviado" e o aviso de que a finalização do pagamento
+Depois do envio, a pessoa vê "Seu nome tá na lista." e o aviso de que a finalização do pagamento
 chega pelo WhatsApp.
 
 ## Arquivos de mídia
@@ -91,3 +103,9 @@ Spotify d'O Breca tirado da descrição do vídeo oficial; o da Alambic é o lin
   "Decepador - Live South Dragon Festival (18/09/2015)".
 - O Breca: canal oficial, "Coisas Simples (Webclipe)" e "Amor Fati" (EP "Simples", 2019,
   formação e Instagram @bandaobreca). A origem em Floriano veio do cliente.
+
+## Publicação
+
+O site está na Vercel (projeto `natal-metal-2026`, time CAIO), publicado pela CLI a partir
+desta pasta, sem ligação com o GitHub. Para atualizar: `vercel deploy --prod` aqui dentro.
+O GitHub Pages foi desligado; o repositório só guarda o código.

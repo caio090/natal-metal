@@ -158,7 +158,7 @@ posterOpen.addEventListener("pointerenter", () => {
 let guizoEmpurrar = () => {};
 if (!reduced) {
   let ang = 0, vel = 0, ultimoY = scrollY, ultimoT = performance.now();
-  const secIngressos = $("#ingressos");
+  const secoesForm = [$("#ingressos"), $("#patrocinio")];
   guizoEmpurrar = (f) => { vel += f; };
   function pendulo(t) {
     const dt = Math.min(0.05, (t - ultimoT) / 1000); ultimoT = t;
@@ -172,8 +172,7 @@ if (!reduced) {
     posterOpen.style.setProperty("--fio", `${30 + Math.min(1, y / total) * 46}px`);
     posterOpen.style.transform = `rotate(${(-ang).toFixed(2)}deg)`;
     // na seção de ingressos o guizo sobe e some atrás do topo, para não cobrir o formulário
-    const r = secIngressos.getBoundingClientRect();
-    posterOpen.classList.toggle("recolhido", r.top < innerHeight * 0.35 && r.bottom > innerHeight * 0.5);
+    posterOpen.classList.toggle("recolhido", secoesForm.some((sec) => { const r = sec.getBoundingClientRect(); return r.top < innerHeight * 0.35 && r.bottom > innerHeight * 0.5; }));
     requestAnimationFrame(pendulo);
   }
   requestAnimationFrame(pendulo);
@@ -402,6 +401,7 @@ form.addEventListener("submit", async (e) => {
 
   const q = parseInt(qty.value, 10);
   const pedido = {
+    tipo: "ingresso",
     data_pedido: new Date().toISOString(),
     lote: selecionado.nome,
     preco_unitario: selecionado.preco,
@@ -448,3 +448,72 @@ $("[data-again]").addEventListener("click", () => {
   form.elements.nome.focus();
 });
 
+
+/* ---------- Patrocínio ---------- */
+// Vai para o mesmo webhook dos ingressos com tipo "patrocinio": no n8n, cai na aba Patrocinadores da planilha.
+const pForm = $("#patro-form");
+const pSubmit = $("[data-psubmit]");
+const pZap = pForm.elements.whatsapp;
+pZap.addEventListener("input", () => {
+  const n = pZap.value.replace(/\D/g, "").slice(0, 11);
+  let v = n;
+  if (n.length > 2) v = `(${n.slice(0, 2)}) ${n.slice(2)}`;
+  if (n.length > 7) v = `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`;
+  pZap.value = v;
+});
+const pRegras = {
+  nome: (v) => v.trim().split(/\s+/).filter(Boolean).length >= 2,
+  marca: (v) => v.trim().length >= 2,
+  whatsapp: (v) => v.replace(/\D/g, "").length >= 10,
+};
+pForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (pSubmit.disabled) return;
+  let erro = null;
+  Object.entries(pRegras).forEach(([nome, ok]) => {
+    const el = pForm.elements[nome];
+    const valido = ok(el.value);
+    el.setAttribute("aria-invalid", String(!valido));
+    $(`[data-perror-for="${nome}"]`).hidden = valido;
+    if (!valido && !erro) erro = el;
+  });
+  if (erro) { erro.focus(); return; }
+
+  const contato = {
+    tipo: "patrocinio",
+    data_contato: new Date().toISOString(),
+    nome: pForm.elements.nome.value.trim(),
+    marca: pForm.elements.marca.value.trim(),
+    whatsapp: pZap.value.replace(/\D/g, ""),
+    instagram: pForm.elements.instagram.value.trim().replace(/^@/, ""),
+    forma: pForm.elements.forma.value,
+    mensagem: pForm.elements.mensagem.value.trim(),
+  };
+  const conectado = Boolean(D.envioPedidos);
+  if (conectado) {
+    pSubmit.disabled = true;
+    pSubmit.textContent = "Enviando…";
+    $("[data-pnote]").textContent = "";
+    try {
+      const r = await fetch(D.envioPedidos, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(contato) });
+      if (!r.ok) throw new Error(String(r.status));
+    } catch {
+      pSubmit.disabled = false;
+      pSubmit.textContent = "Quero apoiar o rock";
+      $("[data-pnote]").textContent = "Não deu para enviar agora. Confira sua internet e tente de novo.";
+      return;
+    }
+  } else if (!local) {
+    $("[data-pnote]").innerHTML = "";
+    const a = document.createElement("a");
+    a.href = igUrl; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Instagram do evento";
+    $("[data-pnote]").append("O formulário abre em breve. Por enquanto, chama a gente no ", a, ".");
+    return;
+  }
+  $("[data-pdone-text]").textContent = `Valeu, ${contato.nome.split(/\s+/)[0]}. A produção vai chamar no WhatsApp ${pZap.value} para montar a ativação da ${contato.marca}.`;
+  $("[data-pdone-test]").hidden = conectado;
+  pForm.hidden = true;
+  const done = $("[data-pdone]");
+  done.hidden = false;
+  done.focus();
+});

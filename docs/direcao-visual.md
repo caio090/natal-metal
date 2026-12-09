@@ -24,8 +24,10 @@ Logotipo gótico com gorro (fundo exato `#e41000`) e o vermelho da arte 2026. O 
   É o lado cyber/técnico.
 
 ## Formas
-- Botões, lotes, painel do pedido, campos e o botão de som têm cantos chanfrados (pontas cortadas
-  na diagonal), ecoando as pontas do logo. Nada de cantos arredondados.
+- Moldura gótica: botões, lotes e os painéis dos formulários são retângulos retos com cantoneiras
+  finas vermelhas marcando só as quinas, como moldura de cartaz antigo ou capa de disco.
+  Nos botões a cantoneira fica solta, um pouco para fora, e abre mais no hover.
+  Nada de cantos arredondados nem chanfrados.
 
 ## Paleta
 - Vermelho `#e41000`: única cor de destaque (hero, botão principal, lote selecionado, preço).
