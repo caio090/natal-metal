@@ -30,6 +30,10 @@
       @keyframes balanco { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
       @keyframes grao { 0% { background-position: 0 0; } 25% { background-position: -40px 30px; } 50% { background-position: 30px -50px; } 75% { background-position: -20px -10px; } }
       .preloading { overflow: hidden; }
+      /* Celular em pé: sinos no meio da tela; a corrente surge do alto em degradê */
+      @media (max-aspect-ratio: 4/5) {
+        .pre-sinos { --h: min(126vw, 70vh); height: var(--h); margin-left: calc(var(--h) * -.52); top: calc(50% - var(--h) * .5); -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+      }
       @media (prefers-reduced-motion: reduce) { .pre-sinos, .pre-grao { animation: none; } }
     </style>
     <script src="som.js"></script>
