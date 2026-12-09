@@ -20,7 +20,63 @@
     const vetores = [[-34, -9], [28, -17], [-19, -23], [41, 3], [-42, 8], [17, -7], [-12, 4]];
     const limitar = (n) => Math.max(0, Math.min(1, n));
     const suave = (n) => { const a = limitar(n); return a*a*(3-2*a); };
+    const NS = "http://www.w3.org/2000/svg";
+    const escorre = el.querySelector("[data-pre-escorre]");
+    const mancha = el.querySelector("[data-pre-mancha]");
+    const quedas = el.querySelector("[data-pre-quedas]");
+    const filetes = [], gotas = [];
+    let mordidaFeita = -1, tAnterior = performance.now();
+    // Data em letras soltas: cada uma acende em brasa e esfria em preto conforme o carregamento
+    const dataEl = el.querySelector(".pre-data span");
+    let letras = [];
+    if (dataEl) {
+      const texto = dataEl.dataset.text || dataEl.textContent;
+      dataEl.textContent = "";
+      letras = [...texto].map((c) => { const l = document.createElement("span"); l.className = "l"; l.textContent = c; dataEl.append(l); return l; });
+    }
+    function marcarData(p) {
+      const n = letras.length;
+      letras.forEach((l, i) => {
+        const t = limitar((p * (n + 3) - i) / 3);
+        l.style.setProperty("--t", t.toFixed(3));
+        // brasa: acende quando a letra chega e apaga devagar
+        l.style.setProperty("--fogo", (t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0).toFixed(3));
+      });
+    }
+    // Filete de sangue na madeira: nasce na beira mordida e desce devagar, engrossando na ponta
+    function novoFilete(borda) {
+      const x = 177 + Math.random() * 18, w = 2.6 + Math.random() * 2.6;
+      const e = document.createElementNS(NS, "path");
+      e.setAttribute("class", "pre-sangue-gota");
+      escorre.append(e);
+      filetes.push({ e, x, w, topo: borda - 1, max: 28 + Math.random() * 120, idade: 0, ritmo: .5 + Math.random() * .9 });
+    }
+    function desenharFilete(f) {
+      const comp = f.max * (1 - Math.exp(-f.idade * f.ritmo));
+      const y = f.topo + comp, r = f.w * .85, x0 = f.x - f.w / 2, x1 = f.x + f.w / 2;
+      f.e.setAttribute("d", `M${x0} ${f.topo}H${x1}V${y - r}A${r} ${r * 1.25} 0 1 1 ${x0} ${y - r}Z`);
+    }
+    // Gota que pinga do queixo e cai
+    function novaGota() {
+      const e = document.createElementNS(NS, "ellipse");
+      e.setAttribute("class", "pre-sangue-queda");
+      quedas.append(e);
+      gotas.push({ e, x: 182 + Math.random() * 8, y: 178, v: 10 + Math.random() * 20, r: 2.2 + Math.random() * 1.8 });
+    }
+    function sangrar(borda, dt) {
+      mancha.setAttribute("y", (borda - 3).toFixed(2));
+      filetes.forEach((f) => { f.idade += dt; desenharFilete(f); });
+      for (let i = gotas.length - 1; i >= 0; i--) {
+        const g = gotas[i];
+        g.v += 420 * dt; g.y += g.v * dt;
+        const estica = Math.min(2.4, 1 + g.v / 260);
+        g.e.setAttribute("cx", g.x.toFixed(2)); g.e.setAttribute("cy", g.y.toFixed(2));
+        g.e.setAttribute("rx", (g.r / Math.sqrt(estica)).toFixed(2)); g.e.setAttribute("ry", (g.r * estica).toFixed(2));
+        if (g.y > 380) { g.e.remove(); gotas.splice(i, 1); }
+      }
+    }
     function mastigar(p) {
+      marcarData(p);
       if (reduced) return;
       const ciclo = Math.min(7.999999, p*8);
       const n = Math.floor(ciclo), f = ciclo - n;
@@ -29,6 +85,19 @@
       const abertura = suave(f/.24)*(1-suave((f-.30)/.23));
       el.style.setProperty("--bite", ((n+mordida)/8).toFixed(5));
       el.style.setProperty("--jaw", abertura.toFixed(3));
+      // depois da mordida o bode mói de lado, como bode de verdade
+      const moer = f > .5 ? Math.sin((f - .5) / .5 * Math.PI * 3) * (1 - suave((f - .82) / .18)) : 0;
+      el.style.setProperty("--moer", (p >= 1 ? 0 : moer).toFixed(3));
+      const agora = performance.now(), dt = Math.min(.05, (agora - tAnterior) / 1000); tAnterior = agora;
+      const borda = 151 + ((n + mordida) / 8) * 214;
+      if (f > .5 && mordidaFeita < n && p < 1) {
+        mordidaFeita = n;
+        const quantos = 1 + Math.round(Math.random() * 2);
+        for (let k = 0; k < quantos; k++) novoFilete(borda);
+        novaGota();
+        setTimeout(novaGota, 220 + Math.random() * 200);
+      }
+      sangrar(borda, dt);
       lascas.forEach((lasca,i) => {
         const delay = .38+(i%3)*.045;
         const t = (f-delay)/(.60-delay+.25);

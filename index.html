@@ -22,7 +22,7 @@
       /* Preloader no <head> para aparecer antes de qualquer outra coisa */
       .preloader { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #8c0103; color: #f4e8e5; }
       .preloader::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, rgba(20, 0, 0, .55) 100%); }
-      .pre-ritual { position: absolute; left: 50%; top: 42%; width: min(90vw, 420px, 58vh); transform: translate(-50%, -50%); pointer-events: none; }
+      .pre-ritual { position: absolute; left: 50%; top: 41%; width: min(96vw, 520px, 64vh); transform: translate(-50%, -50%); pointer-events: none; }
       .pre-ritual svg { display: block; width: 100%; height: auto; overflow: visible; }
       .pre-cruz { fill: #0b0101; transform: translateY(calc(var(--bite, var(--p, 0)) * -214px)); }
       .pre-bode { fill: #0b0101; }
@@ -33,14 +33,16 @@
       .pre-olho-direito .pre-vapor { animation-delay: -.7s; }
       @keyframes pre-olho-brasa { 0%,100% { opacity: .92; } 24% { opacity: .72; } 43% { opacity: 1; } 68% { opacity: .81; } 82% { opacity: .98; } }
       @keyframes pre-calor { 0% { opacity: 0; transform: translateY(2px) scale(.83); } 35% { opacity: .65; } 100% { opacity: 0; transform: translateY(-8px) scale(.98); } }
-      .pre-cabeca { transform-origin: 186px 110px; transform: translateY(calc(var(--jaw, 0) * -.8px)); }
-      .pre-jaw { transform-origin: 186px 142px; transform: translateY(calc(var(--jaw, 0) * 8px)); }
+      .pre-cabeca { transform-origin: 186px 140px; transform: translateY(calc(var(--jaw, 0) * -1.6px)) rotate(calc(var(--moer, 0) * -1.4deg)); }
+      .pre-jaw { transform-origin: 186px 142px; transform: translate(calc(var(--moer, 0) * 3.2px), calc(var(--jaw, 0) * 8px)) rotate(calc(var(--moer, 0) * 4deg)); }
       .pre-lascas { pointer-events: none; }
       .pre-lascas path { opacity: 0; }
       .pre-madeira-veios { fill: none; stroke: #4b2116; stroke-width: .8; opacity: .48; stroke-linecap: round; }
-      .pre-data { position: absolute; left: 50%; bottom: clamp(90px, 21vh, 200px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); text-align: center; font: 600 clamp(18px, 5.2vw, 32px)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; }
-      .pre-data span { color: rgba(244,232,229,.22); position: relative; display: block; }
-      .pre-data span::after { content: attr(data-text); position: absolute; inset: 0; color: #fff; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+      /* Data marcada a fogo: letra por letra acende em brasa e esfria em preto, como ferro quente no papel */
+      .pre-data { position: absolute; left: 50%; bottom: clamp(70px, 15vh, 170px); transform: translateX(-50%) scaleY(1.32); transform-origin: 50% 100%; width: max-content; max-width: calc(100% - 24px); text-align: center; font: 700 clamp(30px, 8.4vw, 60px)/1 "Grenze Gotisch", serif; letter-spacing: .015em; color: #0b0101; white-space: nowrap; }
+      .pre-data .l { --t: 0; display: inline-block; white-space: pre; opacity: calc(.14 + var(--t) * .86); transform: translateY(calc((1 - var(--t)) * 5px)); color: color-mix(in srgb, #ffb34d calc(var(--fogo, 0) * 100%), #0b0101); text-shadow: 0 0 calc(var(--fogo, 0) * 16px) rgba(255, 110, 20, calc(var(--fogo, 0) * .9)); }
+      .pre-sangue-gota { fill: url(#pre-blood); }
+      .pre-sangue-queda { fill: #2b0000; }
       .pre-fire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
       .pre-burning { background: transparent; }
       .pre-burning::before, .pre-burning .pre-ritual, .pre-burning .pre-data, .pre-burning .pre-grao { visibility: hidden; }
@@ -153,6 +155,7 @@
           <linearGradient id="pre-eye-vapor" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffad4c" stop-opacity=".9"/><stop offset=".45" stop-color="#c23807" stop-opacity=".5"/><stop offset="1" stop-color="#8c1400" stop-opacity="0"/></linearGradient>
           <clipPath id="pre-eye-socket"><path d="M144 99Q155 94 171 105L162 110Q151 109 144 99Z"/></clipPath>
           <filter id="pre-heat" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".16 .10" numOctaves="3" seed="8" result="heat"/><feDisplacementMap in="SourceGraphic" in2="heat" scale="4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".38"/></filter>
+          <linearGradient id="pre-blood" x1="0" x2="1"><stop stop-color="#4a0003"/><stop offset=".35" stop-color="#a5060b"/><stop offset=".55" stop-color="#d8212a"/><stop offset=".8" stop-color="#7d0206"/><stop offset="1" stop-color="#3a0002"/></linearGradient><linearGradient id="pre-mancha" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3070d" stop-opacity=".9"/><stop offset=".4" stop-color="#6e0207" stop-opacity=".55"/><stop offset="1" stop-color="#3a0003" stop-opacity="0"/></linearGradient><clipPath id="pre-cruz-forma"><path d="M173 151L179 155L184 151L190 154L199 151V278H249V304H199V365H173V304H123V278H173Z"/></clipPath>
           <filter id="pre-eye-soft"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
           <g clip-path="url(#pre-bite)">
             <g class="pre-cruz">
@@ -163,6 +166,7 @@
                 <path d="M126 284Q147 281 169 285M201 284Q221 288 246 282M128 297Q150 295 170 299M201 298Q227 295 246 299"/>
                 <path d="M184 184L184 225M194 313L194 340M181 247L183 268"/>
               </g>
+              <g clip-path="url(#pre-cruz-forma)"><rect data-pre-mancha x="120" y="151" width="132" height="18" fill="url(#pre-mancha)"/><g data-pre-escorre></g></g>
             </g>
           </g>
           <g class="pre-bode">
@@ -197,14 +201,15 @@
             <path class="pre-jaw" d="M163 147Q186 153 209 147L204 156L196 160L193 170L186 180L179 170L176 160L168 156Z"/>
           </g>
           <g class="pre-lascas" aria-hidden="true" data-pre-lascas>
-            <path d="M-1 -1L5 -2L2 2L-3 3Z" fill="#aa6742"/>
-            <path d="M-2 -2L3 -3L5 1L0 2Z" fill="#6e3e25"/>
-            <path d="M-3 0L4 -2L2 1L-2 2Z" fill="#ce9360"/>
-            <path d="M-1 -2L3 -1L1 4L-2 2Z" fill="#8b4c30"/>
-            <path d="M-2 -1L4 -3L2 2L-2 1Z" fill="#a35c37"/>
-            <path d="M-1 0L2 -2L3 2L0 3Z" fill="#c47c46"/>
-            <path d="M-2 -2L2 -1L3 3L-2 1Z" fill="#452518"/>
+            <path d="M-1 -1L5 -2L2 2L-3 3Z" fill="#b0060b"/>
+            <path d="M-2 -2L3 -3L5 1L0 2Z" fill="#6d0105"/>
+            <path d="M-3 0L4 -2L2 1L-2 2Z" fill="#d01920"/>
+            <path d="M-1 -2L3 -1L1 4L-2 2Z" fill="#8a0307"/>
+            <path d="M-2 -1L4 -3L2 2L-2 1Z" fill="#c10d14"/>
+            <path d="M-1 0L2 -2L3 2L0 3Z" fill="#e02a30"/>
+            <path d="M-2 -2L2 -1L3 3L-2 1Z" fill="#4a0002"/>
           </g>
+          <g data-pre-quedas></g>
         </svg>
       </div>
       <div class="pre-grao" aria-hidden="true"></div>
