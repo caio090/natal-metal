@@ -23,9 +23,13 @@
       .pre-ritual svg { display: block; width: 100%; height: auto; overflow: visible; }
       .pre-cruz { fill: #0b0101; transform: translateY(calc(var(--p, 0) * -214px)); }
       .pre-bode { fill: #0b0101; }
-      .pre-olho { filter: drop-shadow(0 0 2px #ff7009); animation: pre-olho-brasa .8s ease-in-out infinite alternate; }
-      .pre-olho-direito { animation-delay: -.35s; }
-      @keyframes pre-olho-brasa { from { opacity: .78; } to { opacity: 1; } }
+      .pre-olho { isolation: isolate; }
+      .pre-olho .pre-brasa { animation: pre-olho-brasa 1.15s ease-in-out infinite; }
+      .pre-olho-direito .pre-brasa { animation-delay: -.53s; }
+      .pre-vapor { transform-origin: 157px 104px; animation: pre-calor 1.4s ease-out infinite; }
+      .pre-olho-direito .pre-vapor { animation-delay: -.7s; }
+      @keyframes pre-olho-brasa { 0%,100% { opacity: .92; } 24% { opacity: .72; } 43% { opacity: 1; } 68% { opacity: .81; } 82% { opacity: .98; } }
+      @keyframes pre-calor { 0% { opacity: 0; transform: translateY(2px) scale(.83); } 35% { opacity: .65; } 100% { opacity: 0; transform: translateY(-8px) scale(.98); } }
       .pre-cabeca { transform-origin: 186px 151px; }
       .pre-jaw { transform-origin: 186px 142px; animation: pre-mastiga-jaw .7s ease-in-out infinite; }
       @keyframes pre-mastiga-jaw { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
@@ -42,7 +46,7 @@
       .preloading { overflow: hidden; }
       @media (prefers-reduced-motion: reduce) {
         .pre-grao { animation: none; }
-        .pre-cabeca, .pre-jaw, .pre-olho { animation: none; }
+        .pre-cabeca, .pre-jaw, .pre-olho .pre-brasa, .pre-vapor { animation: none; }
         .pre-fire { display: none; }
       }
       /* Destaque da chamada para o cartaz e contraste da seção de patrocínio */
@@ -60,7 +64,7 @@
         .guizo-sino { width: 40px; height: 46px; }
         .guizo-tag { font-size: 18px; padding: 6px 9px; }
       }
-      .guizo-mao { position: fixed; z-index: 39; width: 64px; height: auto; pointer-events: none; opacity: 0; filter: drop-shadow(1px 4px 3px rgba(0,0,0,.65)); }
+      .guizo-mao { position: fixed; z-index: 39; width: 78px; height: auto; pointer-events: none; opacity: 0; filter: drop-shadow(2px 6px 5px rgba(0,0,0,.8)); }
       .guizo-mao svg { display: block; width: 100%; height: auto; }
       @media (prefers-reduced-motion: no-preference) {
         .guizo-mao.demonstrar { animation: guizo-toque 2s cubic-bezier(.35,0,.25,1) both; }
@@ -117,7 +121,7 @@
           verificar();
           if (cancelado || guizo.getAttribute("aria-expanded") === "true") { limpar(); return; }
           const r = guizo.querySelector(".guizo-tag").getBoundingClientRect();
-          mao.style.left = Math.max(4, Math.min(innerWidth - 66, r.left + r.width * .52 - 22)) + "px";
+          mao.style.left = Math.max(4, Math.min(innerWidth - 80, r.left + r.width * .52 - 27)) + "px";
           mao.style.top = (r.bottom - 8) + "px";
           mao.hidden = false;
           mao.classList.add("demonstrar");
@@ -139,7 +143,12 @@
     <div class="preloader" data-preloader role="progressbar" aria-label="Carregando o Natal Metal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="pre-ritual" aria-hidden="true" data-sinos>
         <svg viewBox="21 -35 330 400" focusable="false">
-          <defs><clipPath id="pre-bite"><path d="M0 151H330V365H0Z"/></clipPath><linearGradient id="pre-eye-fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e53b05"/><stop offset=".48" stop-color="#ff810c"/><stop offset="1" stop-color="#ffdc83"/></linearGradient></defs>
+          <defs><clipPath id="pre-bite"><path d="M0 151H330V365H0Z"/></clipPath><radialGradient id="pre-eye-halo"><stop stop-color="#e94b0a" stop-opacity=".8"/><stop offset=".4" stop-color="#9b2102" stop-opacity=".38"/><stop offset="1" stop-color="#5f0900" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pre-eye-fire" cx=".48" cy=".73" r=".75"><stop stop-color="#fff0ba"/><stop offset=".18" stop-color="#ffbc53"/><stop offset=".42" stop-color="#e04b0b"/><stop offset=".72" stop-color="#691003"/><stop offset="1" stop-color="#110101"/></radialGradient>
+          <linearGradient id="pre-eye-vapor" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffad4c" stop-opacity=".9"/><stop offset=".45" stop-color="#c23807" stop-opacity=".5"/><stop offset="1" stop-color="#8c1400" stop-opacity="0"/></linearGradient>
+          <clipPath id="pre-eye-socket"><path d="M144 99Q155 94 171 105L162 110Q151 109 144 99Z"/></clipPath>
+          <filter id="pre-heat" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".16 .10" numOctaves="3" seed="8" result="heat"/><feDisplacementMap in="SourceGraphic" in2="heat" scale="4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".38"/></filter>
+          <filter id="pre-eye-soft"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
           <g clip-path="url(#pre-bite)"><path class="pre-cruz" d="M173 151H199V278H249V304H199V365H173V304H123V278H173Z"/></g>
           <g class="pre-bode">
             <g class="pre-cabeca">
@@ -149,8 +158,24 @@
               <path d="M143 94C116 76 93 77 67 83C79 100 106 116 138 111Z"/>
               <path d="M143 94C116 76 93 77 67 83C79 100 106 116 138 111Z" transform="translate(372 0) scale(-1 1)"/>
               <path d="M186 64C165 61 147 69 137 85L132 103L139 121L151 132L162 146Q166 151 176 151H196Q206 151 210 146L221 132L233 121L240 103L235 85C225 69 207 61 186 64Z"/>
-              <g class="pre-olho"><path d="M144 99Q150 97 149 91Q156 94 157 88Q161 98 171 105L162 110Q151 109 144 99Z" fill="url(#pre-eye-fire)"/><path d="M154 103Q157 97 160 99L165 105L161 107Z" fill="#ffe3a1"/></g>
-              <g transform="translate(372 0) scale(-1 1)"><g class="pre-olho pre-olho-direito"><path d="M144 99Q150 97 149 91Q156 94 157 88Q161 98 171 105L162 110Q151 109 144 99Z" fill="url(#pre-eye-fire)"/><path d="M154 103Q157 97 160 99L165 105L161 107Z" fill="#ffe3a1"/></g></g>
+              <g class="pre-olho"><ellipse cx="158" cy="104" rx="20" ry="15" fill="url(#pre-eye-halo)"/>
+                <path d="M142 98Q154 91 173 105L163 113Q150 112 142 98Z" fill="#070000"/>
+                <g class="pre-brasa" clip-path="url(#pre-eye-socket)">
+                  <rect x="143" y="94" width="29" height="18" fill="url(#pre-eye-fire)"/>
+                  <path d="M144 106Q149 101 151 96Q153 103 156 105Q158 99 160 98Q163 102 164 107Q167 103 171 107V112H144Z" fill="#ffb15a" filter="url(#pre-heat)"/>
+                  <ellipse cx="158" cy="106" rx="5.5" ry="1.6" fill="#fff0bb" filter="url(#pre-eye-soft)"/>
+                  <path d="M153 104L163 106" stroke="#270b01" stroke-width=".9" opacity=".75"/>
+                </g>
+                <path class="pre-vapor" d="M150 103C148 97 155 95 152 88C160 91 158 97 162 101C165 97 166 94 165 91C172 98 169 103 164 106Z" fill="url(#pre-eye-vapor)" filter="url(#pre-heat)"/></g>
+              <g transform="translate(372 0) scale(-1 1)"><g class="pre-olho pre-olho-direito"><ellipse cx="158" cy="104" rx="20" ry="15" fill="url(#pre-eye-halo)"/>
+                <path d="M142 98Q154 91 173 105L163 113Q150 112 142 98Z" fill="#070000"/>
+                <g class="pre-brasa" clip-path="url(#pre-eye-socket)">
+                  <rect x="143" y="94" width="29" height="18" fill="url(#pre-eye-fire)"/>
+                  <path d="M144 106Q149 101 151 96Q153 103 156 105Q158 99 160 98Q163 102 164 107Q167 103 171 107V112H144Z" fill="#ffb15a" filter="url(#pre-heat)"/>
+                  <ellipse cx="158" cy="106" rx="5.5" ry="1.6" fill="#fff0bb" filter="url(#pre-eye-soft)"/>
+                  <path d="M153 104L163 106" stroke="#270b01" stroke-width=".9" opacity=".75"/>
+                </g>
+                <path class="pre-vapor" d="M150 103C148 97 155 95 152 88C160 91 158 97 162 101C165 97 166 94 165 91C172 98 169 103 164 106Z" fill="url(#pre-eye-vapor)" filter="url(#pre-heat)"/></g></g>
               <path d="M174 132Q186 127 198 132L192 138H180Z" fill="#8c0103"/>
               <path d="M167 143Q186 146 205 143L201 148Q186 150 171 148Z" fill="#8c0103"/>
             </g>
@@ -187,23 +212,56 @@
     </button>
 
     <div class="guizo-mao" data-guizo-mao aria-hidden="true" hidden>
-      <svg viewBox="0 0 64 88" focusable="false">
-        <g fill="#efe4dc" stroke="#21100e" stroke-width="1.8" stroke-linejoin="round">
-          <path d="M20 8Q19 2 23 2Q28 2 28 8L28 17Q25 20 21 17Z"/>
-          <path d="M21 20Q25 22 28 20L29 30Q26 34 22 31Z"/>
-          <path d="M23 34Q27 36 30 33L32 44L25 48Z"/>
-          <path d="M33 40Q34 35 39 37L43 45L38 49Z"/>
-          <path d="M43 46Q47 43 51 47L54 54L48 57Z"/>
-          <path d="M51 56Q56 53 59 58L58 65L51 66Z"/>
-          <path d="M22 50Q16 39 11 43Q7 45 11 51L18 62L24 64Z"/>
-          <path d="M26 48L32 45L36 62L31 72L25 69Z"/>
-          <path d="M35 48L40 50L44 65L37 72L34 66Z"/>
-          <path d="M44 53L49 58L51 69L45 73L42 67Z"/>
-          <path d="M52 65L57 67L54 75L49 77L47 72Z"/>
-          <path d="M25 72L31 74L36 79L34 85L27 82Z"/>
-          <path d="M37 74L43 75L48 79L44 85L37 84Z"/>
-          <path d="M30 84L35 83L40 87H30Z"/>
-          <path d="M44 84L49 82L54 87H44Z"/>
+      <svg viewBox="0 0 92 128" focusable="false">
+        <defs>
+          <linearGradient id="mao-osso" x1="0" y1=".25" x2="1" y2=".75"><stop stop-color="#41352d"/><stop offset=".18" stop-color="#988671"/><stop offset=".35" stop-color="#c8baa0"/><stop offset=".5" stop-color="#e5d8bd"/><stop offset=".65" stop-color="#b1a087"/><stop offset=".86" stop-color="#68584a"/><stop offset="1" stop-color="#30251e"/></linearGradient>
+          <radialGradient id="mao-junta" cx=".37" cy=".3" r=".75"><stop stop-color="#e1d2b6"/><stop offset=".4" stop-color="#b2a087"/><stop offset=".72" stop-color="#75634f"/><stop offset="1" stop-color="#392c24"/></radialGradient>
+          <filter id="mao-textura" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="21" result="grain"/>
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 .19 0 0 0 0 .14 0 0 0 0 .10 .18 .18 .18 0 -.10" result="dust"/>
+            <feComposite in="dust" in2="SourceAlpha" operator="in" result="texture"/>
+            <feBlend in="SourceGraphic" in2="texture" mode="multiply"/>
+          </filter>
+        </defs>
+        <g filter="url(#mao-textura)" stroke="#4d4034" stroke-width=".55" stroke-linejoin="round">
+          <!-- Falanges dos dedos recolhidos, atrás da mão. -->
+          <g fill="url(#mao-osso)">
+            <path d="M47 48C42 43 43 37 48 35C53 33 58 38 57 43L54 52C52 56 48 54 47 48Z"/>
+            <path d="M57 42C58 37 63 36 67 40C70 44 67 50 65 55C63 58 59 57 58 53Z"/>
+            <path d="M69 48C71 44 76 45 78 49C81 54 77 61 74 65C70 67 67 63 69 58Z"/>
+            <path d="M49 56Q45 52 49 48Q53 46 56 51L59 65Q58 71 53 70Q49 68 50 63Z"/>
+            <path d="M62 59Q58 54 63 52Q67 51 69 56L69 72Q66 77 61 74Q58 71 61 65Z"/>
+            <path d="M74 67Q71 62 75 59Q79 58 82 62L79 78Q76 81 72 78Q70 75 74 67Z"/>
+          </g>
+          <!-- Indicador estendido: três falanges estreitas, com articulações naturais. -->
+          <g fill="url(#mao-osso)">
+            <path d="M26 8C25 4 28 1 32 2C36 3 37 7 36 11L35 18Q37 21 34 23Q29 24 27 21Q25 18 27 15Z"/>
+            <path d="M28 27Q26 24 30 23L35 23Q38 25 36 29L36 36Q39 41 35 43L30 43Q26 41 29 37Z"/>
+            <path d="M30 48Q27 45 30 43L36 43Q40 45 38 50L41 60Q45 64 41 68Q35 72 30 68Q27 66 30 61Z"/>
+          </g>
+          <!-- Polegar dobrado e metacarpos. -->
+          <g fill="url(#mao-osso)">
+            <path d="M15 61Q9 58 12 53Q15 49 19 52L28 59Q32 60 31 65Q29 69 24 67Z"/>
+            <path d="M18 68Q15 64 19 61Q22 60 26 64L37 75Q43 77 40 83Q37 87 32 83L24 74Q19 73 18 68Z"/>
+            <path d="M34 74Q29 71 32 67Q37 63 42 67Q45 69 43 74L43 88Q47 93 42 96Q37 99 33 94Q31 91 34 87Z"/>
+            <path d="M47 71Q43 68 46 65Q50 62 55 66Q58 69 54 74L53 88Q56 93 51 97Q46 99 43 95Q41 92 45 87Z"/>
+            <path d="M60 75Q56 71 60 68Q64 65 68 70Q70 73 66 77L62 91Q65 96 60 99Q55 101 52 97Q50 93 54 89Z"/>
+            <path d="M73 82Q69 79 73 76Q77 73 81 78Q83 81 78 85L70 97Q71 102 66 103Q61 104 59 100Q57 96 62 93Z"/>
+          </g>
+          <g fill="url(#mao-junta)">
+            <path d="M32 97Q37 92 42 96L46 103Q43 108 37 107Q33 105 32 97Z"/>
+            <path d="M45 99Q49 95 54 98L58 104L53 110L45 107Z"/>
+            <path d="M58 101Q63 96 69 101L69 107L62 111L56 107Z"/>
+            <path d="M37 108L44 109L48 116Q44 121 38 117L34 112Z"/>
+            <path d="M49 110L56 109L60 116L54 120L48 116Z"/>
+          </g>
+          <g fill="url(#mao-osso)">
+            <path d="M38 117Q43 115 47 118L44 128H34Z"/>
+            <path d="M53 119Q57 115 62 117L65 128H54Z"/>
+          </g>
+          <g fill="none" stroke="#f1e3c8" stroke-width=".65" opacity=".38" stroke-linecap="round">
+            <path d="M30 6L30 15M31 28L32 36M33 49L35 60M38 73L38 87M49 75L48 86M61 77L57 88M73 85L66 94"/>
+          </g>
         </g>
       </svg>
     </div>
