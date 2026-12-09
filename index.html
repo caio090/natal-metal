@@ -19,7 +19,7 @@
       /* Preloader no <head> para aparecer antes de qualquer outra coisa */
       .preloader { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #8c0103; color: #f4e8e5; }
       .preloader::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, rgba(20, 0, 0, .55) 100%); }
-      .pre-ritual { position: absolute; left: 50%; top: 43%; width: min(72vw, 320px, 49vh); transform: translate(-50%, -50%); pointer-events: none; }
+      .pre-ritual { position: absolute; left: 50%; top: 42%; width: min(90vw, 420px, 58vh); transform: translate(-50%, -50%); pointer-events: none; }
       .pre-ritual svg { display: block; width: 100%; height: auto; overflow: visible; }
       .pre-cruz { fill: #0b0101; transform: translateY(calc(var(--bite, var(--p, 0)) * -214px)); }
       .pre-bode { fill: #0b0101; }
@@ -35,7 +35,7 @@
       .pre-lascas { pointer-events: none; }
       .pre-lascas path { opacity: 0; }
       .pre-madeira-veios { fill: none; stroke: #4b2116; stroke-width: .8; opacity: .48; stroke-linecap: round; }
-      .pre-data { position: absolute; left: 50%; bottom: clamp(40px, 10vh, 100px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); text-align: center; font: 600 clamp(14px, 3.7vw, 24px)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; }
+      .pre-data { position: absolute; left: 50%; bottom: clamp(90px, 21vh, 200px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); text-align: center; font: 600 clamp(18px, 5.2vw, 32px)/1.3 var(--label); letter-spacing: .09em; text-transform: uppercase; }
       .pre-data span { color: rgba(244,232,229,.22); position: relative; display: block; }
       .pre-data span::after { content: attr(data-text); position: absolute; inset: 0; color: #fff; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
       .pre-fire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
