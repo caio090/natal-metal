@@ -49,7 +49,7 @@ window.NATAL_METAL = {
       nome: "Especial “O Breca”",
       estilo: "Rock",
       origem: "Floriano, PI",
-      sobre: "O Breca é Wanderley Sousa na voz, Elmar Vidigal e Junior Vidigal nas guitarras e Jonatha Carvalho no baixo. Em 2019 a banda lançou o primeiro EP, “Simples”, com faixas como “Coisas Simples”, “Amor Fati” e “Dias Ruins”.",
+      sobre: "O Breca é Wanderley Sousa na voz, Junior Vidigal na guitarra e Jonatha Carvalho no baixo. Em 2019 a banda lançou o primeiro EP, “Simples”, com faixas como “Coisas Simples”, “Amor Fati” e “Dias Ruins”.",
       instagram: "bandaobreca",
       youtube: "https://www.youtube.com/watch?v=7Z1AGI0E6Ww",
       spotify: "https://open.spotify.com/artist/6HsG66YWiDKXwlYjbaR5uU",
