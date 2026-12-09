@@ -49,7 +49,7 @@ window.NATAL_METAL = {
       nome: "Especial “apenas1teste”",
       estilo: "Rock",
       origem: "Floriano, PI",
-      sobre: "Especial do Natal Metal com o projeto apenas1teste, que leva duas bandas ao palco: O Breca e Resíduos orgânicos. O Breca é formado por Wanderley Sousa na voz, Junior Vidigal na guitarra e Jonatha Carvalho no baixo.",
+      sobre: "Especial do Natal Metal com a APENAS1teste Records, estúdio e selo musical de Floriano e Parnaíba. Nessa noite, o projeto apresenta ao vivo duas bandas, O Breca e Resíduos orgânicos, num show feito para o evento. O Breca é formado por Wanderley Sousa na voz, Junior Vidigal na guitarra e Jonatha Carvalho no baixo.",
       instagram: "apenas1testerecords",
       youtube: "https://www.youtube.com/watch?v=7Z1AGI0E6Ww",
       spotify: "https://open.spotify.com/artist/6HsG66YWiDKXwlYjbaR5uU",
