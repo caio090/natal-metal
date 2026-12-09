@@ -295,6 +295,8 @@ const qty = $("#qty");
 let selecionado = null;
 const statusTexto = { disponivel: "À venda", esgotado: "Esgotado", "em-breve": "Em breve" };
 const vendaConectada = Boolean(D.envioPedidos);
+const zapVendas = String(D.whatsappVendas || "").replace(/\D/g, "");
+const abrirZap = (texto) => window.open(`https://wa.me/${zapVendas}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
 
 function travarFormulario(textoBotao, textoLote) {
   submit.disabled = true;
@@ -357,7 +359,7 @@ if (!lotes.length) {
   });
 
   // Publicado sem a planilha conectada, o site não finge receber pedido
-  if (!vendaConectada && !local && primeiro) travarFormulario("Venda abre em breve", "A venda pelo site abre em breve.");
+  if (!vendaConectada && !zapVendas && !local && primeiro) travarFormulario("Venda abre em breve", "A venda pelo site abre em breve.");
 }
 
 $$("[data-qty]").forEach((b) => b.addEventListener("click", () => {
@@ -427,9 +429,14 @@ form.addEventListener("submit", async (e) => {
   }
 
   const primeiroNome = pedido.nome.split(/\s+/)[0];
+  const pelaConversa = !vendaConectada && zapVendas;
+  if (pelaConversa) {
+    abrirZap(`Olá! Quero garantir meu ingresso do Natal Metal 2026.\n\nNome: ${pedido.nome}\nLote: ${pedido.lote}\nQuantidade: ${q}\nTotal: ${brl(pedido.total)}\nMeu WhatsApp: ${zap.value}`);
+  }
   $("[data-done-summary]").textContent = `${q} × ${selecionado.nome} · ${brl(pedido.total)}`;
   $("[data-done-text]").textContent = `${primeiroNome}, tá anotado. Em breve você recebe uma mensagem no WhatsApp ${zap.value} com os dados para finalizar o pagamento e garantir o ingresso.`;
-  $("[data-done-test]").hidden = vendaConectada;
+  if (pelaConversa) $("[data-done-text]").textContent = `${primeiroNome}, abrimos o WhatsApp da produção com seu pedido pronto. É só tocar em enviar que a gente responde com os dados do pagamento.`;
+  $("[data-done-test]").hidden = vendaConectada || pelaConversa;
   form.hidden = true;
   const done = $("[data-done]");
   done.hidden = false;
@@ -503,6 +510,8 @@ pForm.addEventListener("submit", async (e) => {
       $("[data-pnote]").textContent = "Não deu para enviar agora. Confira sua internet e tente de novo.";
       return;
     }
+  } else if (zapVendas) {
+    abrirZap(`Olá! Quero ser patrocinador do Natal Metal 2026.\n\nNome: ${contato.nome}\nMarca: ${contato.marca}\nWhatsApp: ${pZap.value}${contato.instagram ? `\nInstagram: @${contato.instagram}` : ""}\nComo quero apoiar: ${contato.forma}${contato.mensagem ? `\nRecado: ${contato.mensagem}` : ""}`);
   } else if (!local) {
     $("[data-pnote]").innerHTML = "";
     const a = document.createElement("a");
@@ -511,7 +520,8 @@ pForm.addEventListener("submit", async (e) => {
     return;
   }
   $("[data-pdone-text]").textContent = `Valeu, ${contato.nome.split(/\s+/)[0]}. A produção vai chamar no WhatsApp ${pZap.value} para montar a ativação da ${contato.marca}.`;
-  $("[data-pdone-test]").hidden = conectado;
+  if (!conectado && zapVendas) $("[data-pdone-text]").textContent = `Valeu, ${contato.nome.split(/\s+/)[0]}. Abrimos o WhatsApp da produção com seus dados prontos. É só tocar em enviar.`;
+  $("[data-pdone-test]").hidden = conectado || Boolean(zapVendas);
   pForm.hidden = true;
   const done = $("[data-pdone]");
   done.hidden = false;

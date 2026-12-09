@@ -59,4 +59,8 @@ window.NATAL_METAL = {
   // URL do webhook (n8n → planilha) que recebe os pedidos.
   // Vazio: no localhost o formulário funciona em modo de teste; publicado, a venda fica fechada.
   envioPedidos: "",
+
+  // WhatsApp da Lokat (só números, com 55). Enquanto o webhook não existe, o pedido e o contato
+  // de patrocínio abrem uma conversa com esse número, com a mensagem pronta.
+  whatsappVendas: "5589994217181",
 };
