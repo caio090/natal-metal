@@ -215,6 +215,19 @@ function montarNome(nome) {
   });
 }
 
+// Nome longo (ex.: “apenas1teste”) diminui até cada palavra caber na largura do painel
+function ajustarNome() {
+  bandName.style.fontSize = "";
+  let tam = parseFloat(getComputedStyle(bandName).fontSize);
+  const largura = () => Math.max(...$$(".line > span", bandName).map((s) => s.getBoundingClientRect().width));
+  let voltas = 0;
+  while (largura() > bandName.clientWidth && tam > 28 && voltas < 30) {
+    tam *= 0.94;
+    bandName.style.fontSize = `${tam}px`;
+    voltas += 1;
+  }
+}
+
 function abrirBanda(a, i, botao) {
   opener = botao;
   montarNome(a.nome);
@@ -224,9 +237,15 @@ function abrirBanda(a, i, botao) {
   const yt = $("[data-band-yt]");
   const sp = $("[data-band-sp]");
   ig.hidden = !a.instagram;
-  if (a.instagram) { ig.href = `https://instagram.com/${a.instagram}`; ig.textContent = `@${a.instagram}`; }
+  if (a.instagram) { ig.href = `https://instagram.com/${a.instagram}`; ig.textContent = a.instagramRotulo || `@${a.instagram}`; }
+  // Segundo Instagram (ex.: especial com duas bandas)
+  const ig2 = $("[data-band-ig2]");
+  ig2.hidden = !a.instagram2;
+  if (a.instagram2) { ig2.href = `https://instagram.com/${a.instagram2}`; ig2.textContent = a.instagram2Rotulo || `@${a.instagram2}`; }
+  // Com links de duas bandas, os botões viram uma grade de tamanhos iguais
+  $("[data-band-links]").classList.toggle("grade", Boolean(a.spotify2 || a.instagram2));
   yt.hidden = !a.youtube;
-  if (a.youtube) yt.href = a.youtube;
+  if (a.youtube) { yt.href = a.youtube; yt.textContent = a.youtubeRotulo || "YouTube"; }
   sp.hidden = !a.spotify;
   if (a.spotify) { sp.href = a.spotify; sp.textContent = a.spotifyRotulo || (a.spotify.includes("open.spotify.com") ? "Spotify" : "Spotify e plataformas"); }
   // Segundo Spotify (ex.: especial com duas bandas)
@@ -235,6 +254,7 @@ function abrirBanda(a, i, botao) {
   if (a.spotify2) { sp2.href = a.spotify2; sp2.textContent = a.spotify2Rotulo || "Spotify"; }
   $("[data-band-links]").hidden = !a.instagram && !a.youtube && !a.spotify;
   modal.showModal();
+  ajustarNome();
   document.documentElement.style.overflow = "hidden";
   if (!reduced) {
     bandVideo.currentTime = (i * 4.1) % 16;
