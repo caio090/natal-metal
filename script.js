@@ -405,10 +405,10 @@ const soNumeros = (v) => {
 // Diz o que está errado no número, ou "" quando está certo
 function problemaZap(v) {
   const n = soNumeros(v);
-  if (!n) return "Coloque seu WhatsApp com DDD, como (89) 99999-9999.";
-  if (n.length < 11) { const f = 11 - n.length; return `Falta${f > 1 ? "m" : ""} ${f} número${f > 1 ? "s" : ""}. O WhatsApp precisa do DDD + 9 + 8 números, como (89) 99999-9999.`; }
+  if (!n) return "Coloque seu WhatsApp com DDD.";
+  if (n.length < 11) { const f = 11 - n.length; return `Número incompleto: falta${f > 1 ? "m" : ""} ${f} dígito${f > 1 ? "s" : ""}.`; }
   if (!DDDS.has(n.slice(0, 2))) return "Esse DDD não existe. Confira os dois primeiros números.";
-  if (n[2] !== "9") return "Celular começa com 9 depois do DDD, como (89) 99999-9999.";
+  if (n[2] !== "9") return "O celular precisa começar com 9 depois do DDD.";
   return "";
 }
 function mascaraZap(input, erroEl) {
