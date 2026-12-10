@@ -394,19 +394,48 @@ $$("[data-qty]").forEach((b) => b.addEventListener("click", () => {
 }));
 qty.addEventListener("change", atualizarTotal);
 
-// Máscara do WhatsApp: (89) 99999-9999
+// WhatsApp: celular brasileiro com DDD, sem código do país. Exatamente 11 números: DDD + 9 + 8 dígitos.
+const DDDS = new Set("11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99".split(" "));
+const soNumeros = (v) => {
+  let n = String(v || "").replace(/\D/g, "");
+  if (n.length > 11 && n.startsWith("55")) n = n.slice(2); // quem digitou +55 não perde o número
+  n = n.replace(/^0+/, ""); // 0 de ligação interurbana
+  return n.slice(0, 11);
+};
+// Diz o que está errado no número, ou "" quando está certo
+function problemaZap(v) {
+  const n = soNumeros(v);
+  if (!n) return "Coloque seu WhatsApp com DDD, como (89) 99999-9999.";
+  if (n.length < 11) { const f = 11 - n.length; return `Falta${f > 1 ? "m" : ""} ${f} número${f > 1 ? "s" : ""}. O WhatsApp precisa do DDD + 9 + 8 números, como (89) 99999-9999.`; }
+  if (!DDDS.has(n.slice(0, 2))) return "Esse DDD não existe. Confira os dois primeiros números.";
+  if (n[2] !== "9") return "Celular começa com 9 depois do DDD, como (89) 99999-9999.";
+  return "";
+}
+function mascaraZap(input, erroEl) {
+  input.addEventListener("input", () => {
+    const n = soNumeros(input.value);
+    let v = n;
+    if (n.length > 2) v = `(${n.slice(0, 2)}) ${n.slice(2)}`;
+    if (n.length > 7) v = `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`;
+    input.value = v;
+    // se já estava marcado como errado, o aviso some assim que o número fica certo
+    if (input.getAttribute("aria-invalid") === "true" && !problemaZap(v)) { input.setAttribute("aria-invalid", "false"); erroEl.hidden = true; }
+  });
+  // ao sair do campo, avisa na hora se falta número
+  input.addEventListener("blur", () => {
+    if (!input.value) return;
+    const msg = problemaZap(input.value);
+    input.setAttribute("aria-invalid", String(Boolean(msg)));
+    if (msg) erroEl.textContent = msg;
+    erroEl.hidden = !msg;
+  });
+}
 const zap = form.elements.whatsapp;
-zap.addEventListener("input", () => {
-  const n = zap.value.replace(/\D/g, "").slice(0, 11);
-  let v = n;
-  if (n.length > 2) v = `(${n.slice(0, 2)}) ${n.slice(2)}`;
-  if (n.length > 7) v = `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`;
-  zap.value = v;
-});
+mascaraZap(zap, $('[data-error-for="whatsapp"]'));
 
 const regras = {
   nome: (v) => v.trim().split(/\s+/).filter(Boolean).length >= 2,
-  whatsapp: (v) => v.replace(/\D/g, "").length >= 10,
+  whatsapp: (v) => !problemaZap(v),
   consentimento: (_, el) => el.checked,
 };
 
@@ -416,6 +445,7 @@ function validar() {
     const el = form.elements[nome];
     const valido = ok(el.value, el);
     el.setAttribute("aria-invalid", String(!valido));
+    if (nome === "whatsapp" && !valido) $(`[data-error-for="${nome}"]`).textContent = problemaZap(el.value);
     $(`[data-error-for="${nome}"]`).hidden = valido;
     if (!valido && !primeiroErro) primeiroErro = el;
   });
@@ -455,7 +485,7 @@ form.addEventListener("submit", async (e) => {
     quantidade: q,
     total: selecionado.preco * q,
     nome: form.elements.nome.value.trim(),
-    whatsapp: zap.value.replace(/\D/g, ""),
+    whatsapp: soNumeros(zap.value),
   };
 
   const chavePedido = ["ingresso", pedido.whatsapp, pedido.lote, q].join("|");
@@ -514,17 +544,11 @@ $("[data-again]").addEventListener("click", () => {
 const pForm = $("#patro-form");
 const pSubmit = $("[data-psubmit]");
 const pZap = pForm.elements.whatsapp;
-pZap.addEventListener("input", () => {
-  const n = pZap.value.replace(/\D/g, "").slice(0, 11);
-  let v = n;
-  if (n.length > 2) v = `(${n.slice(0, 2)}) ${n.slice(2)}`;
-  if (n.length > 7) v = `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`;
-  pZap.value = v;
-});
+mascaraZap(pZap, $('[data-perror-for="whatsapp"]'));
 const pRegras = {
   nome: (v) => v.trim().split(/\s+/).filter(Boolean).length >= 2,
   marca: (v) => v.trim().length >= 2,
-  whatsapp: (v) => v.replace(/\D/g, "").length >= 10,
+  whatsapp: (v) => !problemaZap(v),
 };
 pForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -534,6 +558,7 @@ pForm.addEventListener("submit", async (e) => {
     const el = pForm.elements[nome];
     const valido = ok(el.value);
     el.setAttribute("aria-invalid", String(!valido));
+    if (nome === "whatsapp" && !valido) $(`[data-perror-for="${nome}"]`).textContent = problemaZap(el.value);
     $(`[data-perror-for="${nome}"]`).hidden = valido;
     if (!valido && !erro) erro = el;
   });
@@ -544,7 +569,7 @@ pForm.addEventListener("submit", async (e) => {
     data_contato: new Date().toISOString(),
     nome: pForm.elements.nome.value.trim(),
     marca: pForm.elements.marca.value.trim(),
-    whatsapp: pZap.value.replace(/\D/g, ""),
+    whatsapp: soNumeros(pZap.value),
     instagram: pForm.elements.instagram.value.trim().replace(/^@/, ""),
     forma: pForm.elements.forma.value,
     mensagem: pForm.elements.mensagem.value.trim(),
