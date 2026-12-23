@@ -9,8 +9,8 @@ window.NATAL_METAL = {
 
   // status: "disponivel" | "esgotado" | "em-breve". Sem preco, o lote mostra "Em breve".
   lotes: [
-    { nome: "1º lote", preco: 15, status: "disponivel", detalhe: "Entrada geral" },
-    { nome: "2º lote", status: "em-breve", detalhe: "Abre quando o 1º lote acabar" },
+    { nome: "1º lote", preco: 15, status: "esgotado", detalhe: "Entrada geral" },
+    { nome: "2º lote", preco: 20, status: "disponivel", detalhe: "Entrada geral" },
   ],
 
   // Ordem do cartaz. Tudo além do nome é opcional e aparece no painel da banda quando preenchido:
