@@ -370,7 +370,18 @@ p { margin: 0; }
   .lot-name { font-size: 27px; }
   .lot-price { padding: 0 16px; font-size: 26px; }
 }
-@media (max-width: 600px) and (max-height: 730px) {
+/* Em telas baixas, a etiqueta precisa terminar antes do topo da marca. */
+@media (max-width: 600px) and (max-height: 839px) {
+  .guizo-fio { height: calc(var(--fio, 30px) - 26px); }
+  .guizo .guizo-sino { width: 24px; height: 28px; }
+  .guizo .guizo-tag { margin-top: 4px; padding: 4px 8px; font-size: 18px; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .guizo { top: 42px; }
+  .guizo .guizo-sino { width: 18px; height: 21px; }
+  .guizo .guizo-tag { margin-top: 3px; font-size: 17px; }
+}
+@media (max-width: 600px) and (max-height: 760px) {
   .hero-line strong { font-size: clamp(19px, 6.3vw, 34px); }
 }
 @media (prefers-reduced-motion: reduce) {
