@@ -29,7 +29,7 @@ configurarAlbum(D.fotos2026);
 // A capa e a seção de ingressos ampliam o mesmo cartaz, sem sair da página.
 const ampliado = $("#lineup-ampliado");
 if (ampliado && typeof ampliado.showModal === "function") {
-  $("[data-lineup-open]").forEach((link) => link.addEventListener("click", (e) => {
+  $$("[data-lineup-open]").forEach((link) => link.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (!$("img", ampliado)) {
