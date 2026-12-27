@@ -3,7 +3,7 @@
 window.NATAL_METAL = {
   data: "Sábado, 26 de dezembro",
   abertura: "",        // ex.: "19h"
-  local: "",           // ex.: "Nome do espaço"
+  local: "Teatro Maria Bonita (Cais Beira Rio)", // ex.: "Nome do espaço"
   cidade: "Floriano, PI",
   instagram: "natal.metal_2026",
 
