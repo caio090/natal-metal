@@ -14,9 +14,8 @@
     <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="assets/natal-metal-logo-recorte.webp" type="image/webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Grenze:ital,wght@0,400;0,500;0,600;1,400&family=Chakra+Petch:wght@500;600;700&display=swap">
+    <link rel="preload" as="font" type="font/ttf" href="assets/fonts/PirataOne-Regular.ttf" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/poppins-black.woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <style>
       /* Preloader no <head> para aparecer antes de qualquer outra coisa */
@@ -39,7 +38,7 @@
       .pre-lascas path { opacity: 0; }
       .pre-madeira-veios { fill: none; stroke: #4b2116; stroke-width: .8; opacity: .48; stroke-linecap: round; }
       /* Data marcada a fogo: letra por letra acende em brasa e esfria em preto, como ferro quente no papel */
-      .pre-data { position: absolute; left: 50%; bottom: clamp(70px, 15vh, 170px); transform: translateX(-50%) scaleY(1.32); transform-origin: 50% 100%; width: max-content; max-width: calc(100% - 24px); text-align: center; font: 700 clamp(30px, 8.4vw, 60px)/1 "Grenze Gotisch", serif; letter-spacing: .015em; color: #0b0101; white-space: nowrap; }
+      .pre-data { position: absolute; left: 50%; bottom: clamp(70px, 15vh, 170px); transform: translateX(-50%); transform-origin: 50% 100%; width: max-content; max-width: calc(100% - 24px); text-align: center; font: 400 clamp(26px, 9.6vw, 60px)/1.08 var(--display); text-transform: uppercase; letter-spacing: .015em; color: #0b0101; white-space: nowrap; }
       .pre-data .l { --t: 0; display: inline-block; white-space: pre; opacity: calc(.14 + var(--t) * .86); transform: translateY(calc((1 - var(--t)) * 5px)); color: color-mix(in srgb, #ffb34d calc(var(--fogo, 0) * 100%), #0b0101); text-shadow: 0 0 calc(var(--fogo, 0) * 16px) rgba(255, 110, 20, calc(var(--fogo, 0) * .9)); }
       .pre-sangue-gota { fill: url(#pre-blood); }
       .pre-sangue-queda { fill: #2b0000; }
@@ -59,8 +58,8 @@
       /* Destaque da chamada para o cartaz e contraste da seção de patrocínio */
       .patrocinio { background: #8c0103; border-top-color: #a61919; }
       .patrocinio .patro-sub, .patrocinio .patro-side .lead, .patrocinio .patro-lista span { color: var(--bone); }
-      .patrocinio .patro-lista li { border-top-color: rgba(244, 232, 229, .28); }
-      .patrocinio .patro-lista li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18'%3E%3Crect x='5' y='0' width='2' height='18' fill='%23f4e8e5'/%3E%3Crect x='1' y='11' width='10' height='2' fill='%23f4e8e5'/%3E%3C/svg%3E"); }
+      .patrocinio .patro-lista li { border-top-color: rgba(255, 255, 255, .28); }
+      .patrocinio .patro-lista li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18'%3E%3Crect x='5' y='0' width='2' height='18' fill='%23ffffff'/%3E%3Crect x='1' y='11' width='10' height='2' fill='%23ffffff'/%3E%3C/svg%3E"); }
       .guizo-tag { display: block; text-align: center; line-height: 1.05; padding: 5px 9px 6px; }
       .guizo-tag span { display: block; white-space: nowrap; }
       @media (max-width: 600px) {
@@ -69,7 +68,7 @@
         .topbar-nav { display: none; }
         .guizo { right: 18px; padding: 0 8px 8px; }
         .guizo-sino { width: 40px; height: 46px; }
-        .guizo-tag { font-size: 18px; padding: 6px 9px; }
+        .guizo-tag { font-size: 20px; padding: 6px 9px; }
       }
       .guizo-mao { position: fixed; z-index: 39; width: 78px; height: auto; pointer-events: none; opacity: 0; filter: drop-shadow(2px 6px 5px rgba(0,0,0,.8)); }
       .guizo-mao svg { display: block; width: 100%; height: auto; }
@@ -313,7 +312,7 @@
           <h1 id="hero-title">
             <img class="hero-logo" src="assets/natal-metal-logo-recorte.webp" width="540" height="374" alt="Natal Metal 2026">
           </h1>
-          <p class="hero-line">TODOS OS INGRESSOS FORAM VENDIDOS. O Natal Metal está encerrado.</p>
+          <p class="hero-line"><strong>TODOS OS INGRESSOS FORAM VENDIDOS.</strong> O Natal Metal está encerrado.</p>
           <a class="btn btn-red" href="#ingressos">Ver encerramento</a>
           <a class="btn btn-ink location-link" href="https://maps.app.goo.gl/VRtxAvorvohM5WFq7" target="_blank" rel="noopener">📍 Como chegar</a>
         </div>
