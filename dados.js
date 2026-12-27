@@ -6,6 +6,7 @@ window.NATAL_METAL = {
   local: "Teatro Maria Bonita (Cais Beira Rio)", // ex.: "Nome do espaço"
   cidade: "Floriano, PI",
   instagram: "natal.metal_2026",
+  fotos2026: "", // Cole a URL pública do álbum aqui. Vazio mantém “Fotos em breve” sem clique.
 
   // status: "disponivel" | "esgotado" | "em-breve". Sem preco, o lote mostra "Em breve".
   lotes: [

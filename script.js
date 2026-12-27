@@ -11,6 +11,41 @@ const local = ["localhost", "127.0.0.1", ""].includes(location.hostname);
 const igUrl = `https://instagram.com/${D.instagram || "natal.metal_2026"}`;
 $$("[data-ig]").forEach((a) => { a.href = igUrl; a.target = "_blank"; a.rel = "noopener"; });
 
+// O álbum só vira um link quando houver uma URL pública configurada.
+function configurarAlbum(endereco) {
+  if (!endereco) return;
+  let url;
+  try { url = new URL(endereco); } catch { return; }
+  if (!["https:", "http:"].includes(url.protocol)) return;
+  const album = $("[data-album]");
+  if (!album) return;
+  album.href = url.href;
+  album.target = "_blank";
+  album.rel = "noopener noreferrer";
+  $("[data-album-label]", album).textContent = "Ver fotos ↗";
+}
+configurarAlbum(D.fotos2026);
+
+// A capa e a seção de ingressos ampliam o mesmo cartaz, sem sair da página.
+const ampliado = $("#lineup-ampliado");
+if (ampliado && typeof ampliado.showModal === "function") {
+  $("[data-lineup-open]").forEach((link) => link.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (!$("img", ampliado)) {
+      const imagem = $("img", link);
+      const copia = new Image();
+      copia.src = imagem.src;
+      copia.alt = imagem.alt;
+      ampliado.append(copia);
+    }
+    ampliado.showModal();
+  }));
+  ampliado.addEventListener("click", (e) => {
+    if (e.target === ampliado) ampliado.close();
+  });
+}
+
 // Topo fica sólido depois do hero
 const topbar = $("[data-topbar]");
 const hero = $(".hero");

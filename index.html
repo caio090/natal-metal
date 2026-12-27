@@ -312,9 +312,25 @@
           <h1 id="hero-title">
             <img class="hero-logo" src="assets/natal-metal-logo-recorte.webp" width="540" height="374" alt="Natal Metal 2026">
           </h1>
-          <p class="hero-line"><strong>TODOS OS INGRESSOS FORAM VENDIDOS.</strong> O Natal Metal está encerrado.</p>
-          <a class="btn btn-red" href="#ingressos">Ver encerramento</a>
-          <a class="btn btn-ink location-link" href="https://maps.app.goo.gl/VRtxAvorvohM5WFq7" target="_blank" rel="noopener">📍 Como chegar</a>
+          <a class="lineup-zoom hero-poster" href="assets/lineup-natal-metal-full.png" data-lineup-open aria-label="Ampliar line-up de 2026" aria-haspopup="dialog" aria-controls="lineup-ampliado">
+            <img width="1054" height="1450" fetchpriority="high" src="assets/lineup-natal-metal-full.png" alt="Abertura 21h, DJ Ronaldo 21h30, apenas1teste 22h, Alambic HCN 23h, Decepador 0h, Bloodfire 0h30">
+            <span class="lineup-stamp" aria-hidden="true">Line-up</span>
+            <svg class="lineup-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          </a>
+          <div class="hero-info">
+            <a class="hero-album" data-album>
+              <svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 7h7l3-4h8l3 4h7v18H2z"/>
+                <circle cx="16" cy="16" r="6"/><path d="M24 11h3"/>
+              </svg>
+              <span>Registros de 2026<small data-album-label>Fotos em breve</small></span>
+            </a>
+            <p class="hero-line"><strong>TODOS OS INGRESSOS FORAM VENDIDOS.</strong> O Natal Metal está encerrado.</p>
+            <div class="hero-actions">
+              <a class="btn btn-red" href="#ingressos">Ver encerramento</a>
+              <a class="btn btn-ink location-link" href="https://maps.app.goo.gl/VRtxAvorvohM5WFq7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Como chegar</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -330,7 +346,10 @@
             </dl>
             <div class="lineup-card" aria-labelledby="lineup-title">
               <h3 id="lineup-title">Line-up</h3>
-              <img class="lineup-image" src="assets/lineup-natal-metal-full.png" alt="Abertura 21h, DJ Ronaldo 21h30, apenas1teste 22h, Alambic HCN 23h, Decepador 0h, Bloodfire 0h30">
+              <a class="lineup-zoom" href="assets/lineup-natal-metal-full.png" data-lineup-open aria-label="Ampliar line-up de 2026" aria-haspopup="dialog" aria-controls="lineup-ampliado">
+                <img class="lineup-image" width="1054" height="1450" src="assets/lineup-natal-metal-full.png" alt="Abertura 21h, DJ Ronaldo 21h30, apenas1teste 22h, Alambic HCN 23h, Decepador 0h, Bloodfire 0h30">
+                <svg class="lineup-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+              </a>
             </div>
             <div class="lots" role="radiogroup" aria-label="Escolha o lote" data-lots></div>
             <div class="empty" data-lots-empty hidden>
@@ -473,6 +492,10 @@
       </div>
       <p class="wrap footer-credito">Música: <a href="https://www.jamendo.com/album/162894" target="_blank" rel="noopener">Brudywr, “Existence In Death”</a>, licença <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, trecho editado.</p>
     </footer>
+
+    <dialog class="lineup-viewer" id="lineup-ampliado" aria-label="Line-up e horários do Natal Metal 2026">
+      <form method="dialog"><button type="submit" autofocus>Fechar <span aria-hidden="true">×</span></button></form>
+    </dialog>
 
     <dialog class="poster-modal" id="cartaz" aria-labelledby="poster-title" data-poster>
       <div class="poster-backdrop" data-poster-close></div>
