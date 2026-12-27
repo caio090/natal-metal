@@ -543,7 +543,7 @@ $("[data-again]").addEventListener("click", () => {
 // Vai para o mesmo webhook dos ingressos com tipo "patrocinio": no n8n, cai na aba Patrocinadores da planilha.
 const pForm = $("#patro-form");
 const pSubmit = $("[data-psubmit]");
-$("input, select, textarea", pForm).forEach((el) => { el.disabled = true; });
+Array.from(pForm.querySelectorAll("input, select, textarea")).forEach((el) => { el.disabled = true; });
 const pZap = pForm.elements.whatsapp;
 mascaraZap(pZap, $('[data-perror-for="whatsapp"]'));
 const pRegras = {
