@@ -504,7 +504,7 @@ form.addEventListener("submit", async (e) => {
       if (!r.ok) throw new Error(String(r.status));
     } catch {
       submit.disabled = false;
-      submit.textContent = "Garantir meu ingresso";
+      submit.textContent = "Ingressos esgotados";
       note.textContent = "Não deu para enviar agora. Confira sua internet e tente de novo. Seus dados continuam no formulário.";
       return;
     }
@@ -529,7 +529,7 @@ form.addEventListener("submit", async (e) => {
 $("[data-again]").addEventListener("click", () => {
   form.reset();
   submit.disabled = false;
-  submit.textContent = "Garantir meu ingresso";
+  submit.textContent = "Ingressos esgotados";
   $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
   $$(".error", form).forEach((el) => { el.hidden = true; });
   $("[data-done]").hidden = true;
